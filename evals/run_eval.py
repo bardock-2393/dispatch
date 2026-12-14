@@ -274,7 +274,8 @@ async def eval_correction(g, r, corr, history):
 async def pass_golden(routing: str):
     os.environ["DISPATCH_ROUTING"] = routing
     rows = []
-    for case in GOLDEN:
+    for n, case in enumerate(GOLDEN, 1):
+        print(f"[{routing}] {n}/{len(GOLDEN)} {case['id']}", file=sys.stderr, flush=True)
         g, r, meta = await run_plan(case)
         s = await state_of(g, r)
         blocks = await r.snapshot_blocks()

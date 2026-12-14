@@ -159,3 +159,14 @@ async def test_fallback_is_not_labelled_model(monkeypatch):
     s = await _plan(monkeypatch, StubClient(fail_nodes={"AssignmentOut", "RiskOut"}))
     assert all(a["source"] != "model" for a in s["assignments"].values())
     assert s["risk"]["source"] == "heuristic" and "…" not in s["risk"]["assumption"]
+
+
+async def test_hung_call_times_out(monkeypatch):
+    monkeypatch.setenv("DISPATCH_MODEL_TIMEOUT_S", "0.05")
+    import asyncio
+
+    async def hang(*a):
+        await asyncio.sleep(10)
+
+    with pytest.raises(asyncio.TimeoutError):
+        await llm._with_timeout(hang)("cheap", "s", "u", None)

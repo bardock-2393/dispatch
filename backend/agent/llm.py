@@ -173,6 +173,18 @@ async def _call_gemini(tier, system, user, schema):
 TRANSIENT = {429, 500, 502, 503, 504}
 
 
+def call_timeout() -> float:
+    return float(os.environ.get("DISPATCH_MODEL_TIMEOUT_S", "45"))
+
+
+def _with_timeout(call):
+    """A hung provider call must not freeze a plan (found live: the Gemini eval sat idle on
+    a call with no deadline). On timeout the node falls back to its deterministic path."""
+    async def run(*args):
+        return await asyncio.wait_for(call(*args), timeout=call_timeout())
+    return run
+
+
 def _status(e: Exception):
     return getattr(e, "code", None) or getattr(e, "status_code", None)
 
@@ -214,7 +226,7 @@ async def complete(
     if provider in ("openai", "gemini"):
         try:
             call = _call_openai if provider == "openai" else _call_gemini
-            value, tin, tout = await _with_retry(call, tier, system, user, schema)
+            value, tin, tout = await _with_retry(_with_timeout(call), tier, system, user, schema)
             err = validate(value) if validate else None
             if err:
                 fallback = f"model output rejected: {err}"
