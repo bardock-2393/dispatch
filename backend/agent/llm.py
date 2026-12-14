@@ -27,19 +27,36 @@ from pydantic import BaseModel
 
 T = TypeVar("T", bound=BaseModel)
 
-PROVIDER = lambda: os.environ.get("DISPATCH_LLM_PROVIDER", "offline")  # noqa: E731
+PROVIDER = lambda: os.environ.get("DISPATCH_LLM_PROVIDER", "offline")  # offline | openai | gemini  # noqa: E731
 
-# Model strings: the brief leaves premium as [MODEL_STRING_TO_BE_CONFIRMED_BY_VENXR].
-MODELS = {
-    "premium": lambda: os.environ.get("DISPATCH_PREMIUM_MODEL", "gpt-4.1"),
-    "cheap": lambda: os.environ.get("DISPATCH_CHEAP_MODEL", "gpt-4.1-mini"),
+# Model strings per provider and tier. The brief leaves OpenAI premium as
+# [MODEL_STRING_TO_BE_CONFIRMED_BY_VENXR]; every default is overridable by env.
+_MODEL_DEFAULTS = {
+    "openai": {"premium": ("DISPATCH_PREMIUM_MODEL", "gpt-4.1"), "cheap": ("DISPATCH_CHEAP_MODEL", "gpt-4.1-mini")},
+    "gemini": {"premium": ("DISPATCH_GEMINI_PREMIUM_MODEL", "gemini-2.5-pro"), "cheap": ("DISPATCH_GEMINI_CHEAP_MODEL", "gemini-2.5-flash")},
 }
-# USD per 1M tokens (input, output). ASSUMED list prices for the default models above;
-# override with env when VenXR confirms the premium model. Used for cost reporting only.
-PRICES = {
-    "premium": (float(os.environ.get("DISPATCH_PREMIUM_IN", 2.00)), float(os.environ.get("DISPATCH_PREMIUM_OUT", 8.00))),
-    "cheap": (float(os.environ.get("DISPATCH_CHEAP_IN", 0.40)), float(os.environ.get("DISPATCH_CHEAP_OUT", 1.60))),
+# USD per 1M tokens (input, output). ASSUMED list prices for the default models; override by env.
+_PRICE_DEFAULTS = {
+    "openai": {"premium": (2.00, 8.00), "cheap": (0.40, 1.60)},
+    "gemini": {"premium": (1.25, 10.00), "cheap": (0.30, 2.50)},
 }
+
+
+def _provider_family() -> str:
+    p = PROVIDER()
+    return p if p in _MODEL_DEFAULTS else "openai"  # offline projects against the OpenAI defaults
+
+
+def model_for(tier: str) -> str:
+    env, default = _MODEL_DEFAULTS[_provider_family()][tier]
+    return os.environ.get(env, default)
+
+
+def price_for(tier: str) -> tuple[float, float]:
+    fam = _provider_family()
+    pi, po = _PRICE_DEFAULTS[fam][tier]
+    pre = f"DISPATCH_{fam.upper()}_{tier.upper()}"
+    return float(os.environ.get(pre + "_IN", pi)), float(os.environ.get(pre + "_OUT", po))
 
 
 def offline_latency() -> float:
@@ -52,7 +69,7 @@ def est_tokens(text: str) -> int:
 
 
 def cost_usd(tier: str, tin: int, tout: int) -> float:
-    pi, po = PRICES[tier]
+    pi, po = price_for(tier)
     return tin / 1e6 * pi + tout / 1e6 * po
 
 
@@ -82,7 +99,8 @@ class CallResult:
     fallback: str | None = None
 
 
-_client = None
+_client = None         # OpenAI client (tests monkeypatch this)
+_gemini_client = None  # google-genai client (tests monkeypatch this)
 
 
 def _openai():
@@ -92,6 +110,64 @@ def _openai():
 
         _client = AsyncOpenAI()
     return _client
+
+
+def _gemini():
+    global _gemini_client
+    if _gemini_client is None:
+        from google import genai
+
+        _gemini_client = genai.Client()  # reads GEMINI_API_KEY (or GOOGLE_API_KEY)
+    return _gemini_client
+
+
+async def _call_openai(tier, system, user, schema):
+    resp = await _openai().chat.completions.parse(
+        model=model_for(tier),
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        response_format=schema, temperature=0, seed=7,
+    )
+    value = resp.choices[0].message.parsed
+    if value is None:
+        raise ValueError(resp.choices[0].message.refusal or "no parsed output")
+    return value, resp.usage.prompt_tokens, resp.usage.completion_tokens
+
+
+def _inline_refs(schema: dict) -> dict:
+    """Pydantic emits $defs/$ref for nested models; inline them so the schema stays within
+    the JSON-schema subset Gemini's structured output accepts."""
+    defs = schema.get("$defs", {})
+
+    def walk(node):
+        if isinstance(node, dict):
+            if "$ref" in node:
+                return walk(defs[node["$ref"].split("/")[-1]])
+            return {k: walk(v) for k, v in node.items() if k != "$defs"}
+        if isinstance(node, list):
+            return [walk(x) for x in node]
+        return node
+
+    return walk(schema)
+
+
+async def _call_gemini(tier, system, user, schema):
+    """Gemini structured output: JSON mode constrained by the same Pydantic schema, then
+    validated by Pydantic again (the API constrains shape; validation is still ours)."""
+    from google.genai import types
+
+    resp = await _gemini().aio.models.generate_content(
+        model=model_for(tier),
+        contents=user,
+        config=types.GenerateContentConfig(
+            system_instruction=system, response_mime_type="application/json",
+            response_json_schema=_inline_refs(schema.model_json_schema()), temperature=0, seed=7,
+        ),
+    )
+    if not resp.text:
+        raise ValueError("empty Gemini response (blocked or no candidates)")
+    value = schema.model_validate_json(resp.text)
+    um = resp.usage_metadata
+    return value, (um.prompt_token_count or 0) if um else 0, (um.candidates_token_count or 0) if um else 0
 
 
 async def complete(
@@ -109,27 +185,17 @@ async def complete(
     t0 = time.perf_counter()
     provider = PROVIDER()
     fallback = None
-    if provider == "openai":
+    if provider in ("openai", "gemini"):
         try:
-            resp = await _openai().chat.completions.parse(
-                model=MODELS[tier](),
-                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-                response_format=schema,
-                temperature=0,
-                seed=7,
-            )
-            value = resp.choices[0].message.parsed
-            if value is None:
-                raise ValueError(resp.choices[0].message.refusal or "no parsed output")
-            tin = resp.usage.prompt_tokens
-            tout = resp.usage.completion_tokens
+            call = _call_openai if provider == "openai" else _call_gemini
+            value, tin, tout = await call(tier, system, user, schema)
             err = validate(value) if validate else None
             if err:
                 fallback = f"model output rejected: {err}"
                 value = offline()
         except asyncio.CancelledError:
             raise
-        except Exception as e:  # network, schema, refusal...
+        except Exception as e:  # network, schema, refusal, safety block...
             fallback = f"model call failed: {type(e).__name__}: {e}"[:300]
             value = offline()
             tout = est_tokens(value.model_dump_json())
@@ -142,13 +208,13 @@ async def complete(
     usage = {
         "node": node,
         "tier": tier,
-        "model": MODELS[tier]() if provider == "openai" else f"offline({MODELS[tier]()})",
+        "model": model_for(tier) if provider != "offline" else f"offline({model_for(tier)})",
         "provider": provider,
         "in_tok": tin,
         "out_tok": tout,
         "cost_usd": round(cost_usd(tier, tin, tout), 6),
         "all_premium_cost_usd": round(cost_usd("premium", tin, tout), 6),
-        "projected": provider != "openai",
+        "projected": provider == "offline",
         "latency_ms": round((time.perf_counter() - t0) * 1000),
         "fallback": fallback,
     }

@@ -29,7 +29,7 @@ evals/             golden.json (30 requests, 21 corrections), run_eval.py, refer
 ## Run it
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install langgraph langgraph-checkpoint-sqlite "mcp>=2" django openai pydantic uvicorn aiosqlite pytest pytest-asyncio
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
 ```bash
@@ -47,6 +47,15 @@ With OpenAI (set the model strings once VenXR confirms the premium one):
 ```bash
 cd backend && DISPATCH_LLM_PROVIDER=openai OPENAI_API_KEY=sk-... DISPATCH_PREMIUM_MODEL=... DISPATCH_CHEAP_MODEL=... ../.venv/bin/uvicorn dispatch_site.asgi:application --port 8000
 ```
+
+With Gemini (native `google-genai` SDK, JSON-schema structured output; defaults gemini-2.5-pro / gemini-2.5-flash):
+
+```bash
+cd backend && DISPATCH_LLM_PROVIDER=gemini GEMINI_API_KEY=... ../.venv/bin/uvicorn dispatch_site.asgi:application --port 8000
+```
+
+Override models with `DISPATCH_GEMINI_PREMIUM_MODEL` / `DISPATCH_GEMINI_CHEAP_MODEL`. Both providers go through the same
+validation, repair, quality floor and number redaction (`agent/llm.py`); the header shows which one is live.
 
 Open http://127.0.0.1:8000, press **Plan it**, then click a correction chip while routes are still appearing.
 The URL carries the plan id (`#/plan/<id>`), so a refresh, or a server restart, rebuilds the plan from the SQLite checkpoint.
@@ -68,8 +77,14 @@ DISPATCH_LLM_PROVIDER=openai OPENAI_API_KEY=sk-... .venv/bin/python evals/run_ev
 ```
 
 ```bash
+DISPATCH_LLM_PROVIDER=gemini GEMINI_API_KEY=... .venv/bin/python evals/run_eval.py
+```
+
+```bash
 cd frontend && npm test
 ```
+
+Each provider writes its own report to `evals/results/<provider>/`, so OpenAI and Gemini can be compared side by side.
 
 Environment knobs: `DISPATCH_ROUTING=all_premium` (routing baseline), `DISPATCH_QUALITY_FLOOR` (default 0.15),
 `DISPATCH_OFFLINE_LATENCY_MS`, `DISPATCH_TODAY` (default 2026-12-14; fixtures are 15–17 Dec).

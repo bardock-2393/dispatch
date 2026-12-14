@@ -139,6 +139,11 @@ Two guards make the cheap tier safe to use: **validation/repair** (ineligible pi
 and a **quality floor** (model assignment or order more than 15% worse than the deterministic plan on the computed objective → replaced, logged).
 The floor is what lets you *measure* a cheap tier: the rejection rate is the quality signal.
 
+**Providers.** `DISPATCH_LLM_PROVIDER=openai|gemini|offline`. Each provider has its own premium/cheap pair (OpenAI defaults
+gpt-4.1 / gpt-4.1-mini pending VenXR's model string; Gemini gemini-2.5-pro / gemini-2.5-flash). Gemini uses the native SDK with
+`response_json_schema` (Pydantic schema with `$ref`s inlined) and Pydantic re-validation. Everything after the call (repair,
+quality floor, redaction, fallback) is provider-agnostic, so the two can be compared on the same golden set.
+
 ## 5. Tool granularity (MCP, `mcp_server/server.py`)
 
 Coarse reads keyed by date (`get_jobs(date)`, `get_technicians(date)`): planning always needs the whole day.

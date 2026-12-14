@@ -13,8 +13,10 @@ So the results split cleanly:
 | **Provider-independent** (deterministic code is the thing under test) | arithmetic exactness, barge-in blast radius, mid-stream consistency, conservation/infeasibility reporting, orchestration overhead, parallel speed-up | **Measured. Should hold with a real model**, because the model never touches these paths, though a model can change *which* routes exist |
 | **Model-dependent** | extraction accuracy, router quality-held, injection resistance, stability, true latency, cost | **Not measured.** Offline values are shown only to prove the harness runs end to end. They are not results |
 
-One command produces the real numbers once a key exists: `DISPATCH_LLM_PROVIDER=openai OPENAI_API_KEY=… python evals/run_eval.py`
-writes `evals/results/openai/RESULTS.md`. Full offline report: `evals/results/offline/RESULTS.md`.
+One command produces the real numbers once a key exists, for either provider:
+`DISPATCH_LLM_PROVIDER=openai OPENAI_API_KEY=… python evals/run_eval.py` → `evals/results/openai/RESULTS.md`, or
+`DISPATCH_LLM_PROVIDER=gemini GEMINI_API_KEY=… python evals/run_eval.py` → `evals/results/gemini/RESULTS.md`.
+Both providers are exercised in tests with stub clients only. Full offline report: `evals/results/offline/RESULTS.md`.
 
 Golden set: 30 requests (14 complete, 6 missing an essential, 5 self-contradictory, 5 infeasible) and 21 corrections across
 7 types. Ground truth was written by hand. Infeasible jobs were checked by reasoning in the case notes; for example, I03's lower

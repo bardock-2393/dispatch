@@ -2,6 +2,7 @@
 Proves: schemas are strict-mode compatible; bad model output is validated and repaired;
 a failing call falls back to the deterministic path and is logged; model text with numbers
 is redacted before it can reach the screen."""
+import json
 import types
 
 import pytest
@@ -93,3 +94,42 @@ async def test_model_text_numbers_are_redacted(monkeypatch):
     assert s["risk"]["source"] == "model"
     txt = s["risk"]["assumption"] + s["risk"]["mitigation"]
     assert "13:40" not in txt and "1,500" not in txt and "2pm" not in txt and s["risk"]["redactions"] == 3
+
+
+class GeminiStub:
+    """Wraps the OpenAI stub's decisions in google-genai's response shape."""
+
+    def __init__(self, inner):
+        self.inner = inner
+        self.aio = types.SimpleNamespace(models=types.SimpleNamespace(generate_content=self.generate_content))
+        self.schemas_seen = []
+
+    async def generate_content(self, model, contents, config):
+        self.schemas_seen.append(config.response_json_schema)
+        name = config.response_json_schema["title"]
+        fmt = getattr(schemas, name)
+        r = await self.inner.parse(model, [{"content": config.system_instruction}, {"content": contents}], fmt)
+        return types.SimpleNamespace(text=r.choices[0].message.parsed.model_dump_json(),
+                                     usage_metadata=types.SimpleNamespace(prompt_token_count=100, candidates_token_count=20))
+
+
+async def test_gemini_provider_runs_same_guards(monkeypatch):
+    stub = GeminiStub(StubClient())
+    monkeypatch.setenv("DISPATCH_LLM_PROVIDER", "gemini")
+    monkeypatch.setattr(llm, "_gemini_client", stub)
+    g = build(InMemorySaver())
+    r = PlanRunner(g, "gem")
+    await r.start("Got 14 jobs for tomorrow, four vans.", "2026-12-14")
+    await r.wait()
+    s = (await g.aget_state(r.cfg)).values
+    from tests.test_graph import invariants
+    invariants(s)
+    assert {u["model"] for u in s["usage"]} <= {"gemini-2.5-pro", "gemini-2.5-flash"}
+    assert all(u["provider"] == "gemini" and not u["projected"] for u in s["usage"])
+    assert any("model assignment rejected" in (lg["note"] or "") for lg in s["node_log"] if lg["node"] == "assignment")
+    assert all("$ref" not in json.dumps(sc) for sc in stub.schemas_seen)   # refs inlined for Gemini
+
+
+def test_gemini_schema_inlining():
+    sc = llm._inline_refs(schemas.IntakeOut.model_json_schema())
+    assert "$defs" not in json.dumps(sc) and "$ref" not in json.dumps(sc)
