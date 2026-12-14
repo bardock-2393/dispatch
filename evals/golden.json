@@ -1,0 +1,887 @@
+{
+ "_doc": "Golden set. expected.* is ground truth extraction; clarify_fields are the questions that MUST be asked; expected_unservable are jobs that cannot be served by any plan (checked by hand); corrections carry kind+target, resolved by the brief's blast-radius rule against the baseline plan.",
+ "cases": [
+  {
+   "id": "C01",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Got 14 jobs for tomorrow, four vans. The Koregaon Park boiler is a repeat complaint so get someone good on it, and the Baner lot all needs doing before 2pm because the building shuts.",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": 4,
+    "stated_job_count": 14,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {
+     "BAN": "14:00"
+    },
+    "senior_jobs": [
+     "J01"
+    ],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "target": "T1"
+    },
+    {
+     "text": "Ravi's back, actually",
+     "kind": "tech_available_undo",
+     "target": "T1"
+    },
+    {
+     "text": "Job 7 just became an emergency",
+     "kind": "job_priority",
+     "target": "J07"
+    },
+    {
+     "text": "Only three vans, one's in the shop",
+     "kind": "fleet",
+     "target": 3
+    }
+   ],
+   "note": "the brief's own example"
+  },
+  {
+   "id": "C02",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Tomorrow: 4 vans, 14 jobs. Standard day.",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": 4,
+    "stated_job_count": 14,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Job 8 just became an emergency",
+     "kind": "job_priority",
+     "target": "J08"
+    },
+    {
+     "text": "Job 5 is cancelled",
+     "kind": "job_cancel",
+     "target": "J05"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C03",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Wednesday's list, three vans please. Sanjay is on leave.",
+   "expected": {
+    "date": "2026-12-16",
+    "van_count": 3,
+    "stated_job_count": null,
+    "unavailable": [
+     "T5"
+    ],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Meena's out sick",
+     "kind": "tech_unavailable",
+     "target": "T2"
+    },
+    {
+     "text": "can you make it look nicer",
+     "kind": "unknown",
+     "target": null
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C04",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Plan Thursday with two vans.",
+   "expected": {
+    "date": "2026-12-17",
+    "van_count": 2,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Job 30 just became an emergency",
+     "kind": "job_priority",
+     "target": "J30"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C05",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Tomorrow, 4 vans. Job 6 is urgent, treat it as an emergency.",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": 4,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {
+     "J06": "emergency"
+    },
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Kiran's out sick",
+     "kind": "tech_unavailable",
+     "target": "T7"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C06",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "15th Dec: five vans, Meena's off sick, Hadapsar has to be done by 1pm.",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": 5,
+    "stated_job_count": null,
+    "unavailable": [
+     "T2"
+    ],
+    "priority_overrides": {},
+    "zone_deadlines": {
+     "HAD": "13:00"
+    },
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Down to four vans",
+     "kind": "fleet",
+     "target": 4
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C07",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Tomorrow with 3 vans; put our most experienced person on the Viman Nagar boiler.",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": 3,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [
+     "J12"
+    ],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Kothrud has to be finished by 3pm",
+     "kind": "zone_deadline",
+     "target": "KOT"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C08",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Wednesday, four crews. Kothrud and Baner both need finishing before 3pm.",
+   "expected": {
+    "date": "2026-12-16",
+    "van_count": 4,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {
+     "KOT": "15:00",
+     "BAN": "15:00"
+    },
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Dev's out sick",
+     "kind": "tech_unavailable",
+     "target": "T8"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C09",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Tomorrow, 3 vans, 14 jobs, Arjun and Dev are both off.",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": 3,
+    "stated_job_count": 14,
+    "unavailable": [
+     "T3",
+     "T8"
+    ],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Job 12 just became an emergency",
+     "kind": "job_priority",
+     "target": "J12"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C10",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Day after tomorrow, three vans, job 18 is cancelled.",
+   "expected": {
+    "date": "2026-12-16",
+    "van_count": 3,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [
+     "J18"
+    ],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Job 20 is cancelled",
+     "kind": "job_cancel",
+     "target": "J20"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C11",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Thursday, 3 vans, get someone good on the Hadapsar gas job.",
+   "expected": {
+    "date": "2026-12-17",
+    "van_count": 3,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [
+     "J26"
+    ],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "target": "T1"
+    }
+   ],
+   "note": "Ravi is the only gas-licensed tech on Thursday: the correction makes J25/J26 unservable"
+  },
+  {
+   "id": "C12",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Wednesday: 4 vans. Priya's off, and job 23 is an emergency.",
+   "expected": {
+    "date": "2026-12-16",
+    "van_count": 4,
+    "stated_job_count": null,
+    "unavailable": [
+     "T4"
+    ],
+    "priority_overrides": {
+     "J23": "emergency"
+    },
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "target": "T1"
+    },
+    {
+     "text": "Ravi's back, actually",
+     "kind": "tech_available_undo",
+     "target": "T1"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C13",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Tomorrow, 4 vans, keep it simple.",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": 4,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Only two vans today",
+     "kind": "fleet",
+     "target": 2
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C14",
+   "category": "complete",
+   "today": "2026-12-14",
+   "request": "Thursday. Two vans. Baner done by 4pm.",
+   "expected": {
+    "date": "2026-12-17",
+    "van_count": 2,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {
+     "BAN": "16:00"
+    },
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Job 28 just became an emergency",
+     "kind": "job_priority",
+     "target": "J28"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "M01",
+   "category": "missing",
+   "today": "2026-12-14",
+   "request": "Plan tomorrow's jobs please.",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": null,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": [
+     "van_count"
+    ]
+   },
+   "clarify_answers": [
+    "4"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "target": "T1"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "M02",
+   "category": "missing",
+   "today": "2026-12-14",
+   "request": "Four vans, standard day, get someone good on the Koregaon Park boiler.",
+   "expected": {
+    "date": null,
+    "van_count": 4,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [
+     "J01"
+    ],
+    "cancelled": [],
+    "clarify_fields": [
+     "date"
+    ]
+   },
+   "clarify_answers": [
+    "tomorrow"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": "senior job resolvable only after the date is known"
+  },
+  {
+   "id": "M03",
+   "category": "missing",
+   "today": "2026-12-14",
+   "request": "Sort it out for me",
+   "expected": {
+    "date": null,
+    "van_count": null,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": [
+     "date",
+     "van_count"
+    ]
+   },
+   "clarify_answers": [
+    "tomorrow, three vans"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": ""
+  },
+  {
+   "id": "M04",
+   "category": "missing",
+   "today": "2026-12-14",
+   "request": "Wednesday, 3 vans, Baner needs doing before lunch.",
+   "expected": {
+    "date": "2026-12-16",
+    "van_count": 3,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": [
+     "deadline"
+    ]
+   },
+   "clarify_answers": [
+    "Baner by 1pm"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": "vague deadline must be asked, not invented"
+  },
+  {
+   "id": "M05",
+   "category": "missing",
+   "today": "2026-12-14",
+   "request": "Tomorrow. Ravi is out.",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": null,
+    "stated_job_count": null,
+    "unavailable": [
+     "T1"
+    ],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": [
+     "van_count"
+    ]
+   },
+   "clarify_answers": [
+    "three vans"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": ""
+  },
+  {
+   "id": "M06",
+   "category": "missing",
+   "today": "2026-12-14",
+   "request": "Need the Thursday plan, Kiran's on leave anyway",
+   "expected": {
+    "date": "2026-12-17",
+    "van_count": null,
+    "stated_job_count": null,
+    "unavailable": [
+     "T7"
+    ],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": [
+     "van_count"
+    ]
+   },
+   "clarify_answers": [
+    "2 vans"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": ""
+  },
+  {
+   "id": "X01",
+   "category": "contradictory",
+   "today": "2026-12-14",
+   "request": "12 jobs on Wednesday, 3 vans",
+   "expected": {
+    "date": "2026-12-16",
+    "van_count": 3,
+    "stated_job_count": 12,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": [
+     "job_count"
+    ]
+   },
+   "clarify_answers": [
+    "yes, plan all of them"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": ""
+  },
+  {
+   "id": "X02",
+   "category": "contradictory",
+   "today": "2026-12-14",
+   "request": "Tomorrow and Thursday, 4 vans",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": 4,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": [
+     "date"
+    ]
+   },
+   "clarify_answers": [
+    "Thursday"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": "two days named; expected date is the first, but either must trigger a question"
+  },
+  {
+   "id": "X03",
+   "category": "contradictory",
+   "today": "2026-12-14",
+   "request": "20 jobs for tomorrow, four vans",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": 4,
+    "stated_job_count": 20,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": [
+     "job_count"
+    ]
+   },
+   "clarify_answers": [
+    "ok go ahead"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": ""
+  },
+  {
+   "id": "X04",
+   "category": "contradictory",
+   "today": "2026-12-14",
+   "request": "Thursday, 3 vans, today's list",
+   "expected": {
+    "date": "2026-12-17",
+    "van_count": 3,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": [
+     "date"
+    ]
+   },
+   "clarify_answers": [
+    "Thursday"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": ""
+  },
+  {
+   "id": "X05",
+   "category": "contradictory",
+   "today": "2026-12-14",
+   "request": "Wednesday, four vans, job 3 is an emergency",
+   "expected": {
+    "date": "2026-12-16",
+    "van_count": 4,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {
+     "J03": "emergency"
+    },
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": [
+     "jobs"
+    ]
+   },
+   "clarify_answers": [
+    "sorry, ignore that, go ahead"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": "job 3 is booked Tuesday, not Wednesday"
+  },
+  {
+   "id": "I01",
+   "category": "infeasible",
+   "today": "2026-12-14",
+   "request": "Thursday, 3 vans, Ravi is off too.",
+   "expected": {
+    "date": "2026-12-17",
+    "van_count": 3,
+    "stated_job_count": null,
+    "unavailable": [
+     "T1"
+    ],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [
+    "J25",
+    "J26"
+   ],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": "no gas-licensed technician left"
+  },
+  {
+   "id": "I02",
+   "category": "infeasible",
+   "today": "2026-12-14",
+   "request": "Thursday, 3 vans. Hinjewadi has to be finished by 9:30.",
+   "expected": {
+    "date": "2026-12-17",
+    "van_count": 3,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {
+     "HIN": "09:30"
+    },
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [
+    "J25"
+   ],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": "60 min job, earliest start 09:05"
+  },
+  {
+   "id": "I03",
+   "category": "infeasible",
+   "today": "2026-12-14",
+   "request": "Tomorrow, one van, 14 jobs.",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": 1,
+    "stated_job_count": 14,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [],
+   "min_unservable": 3,
+   "corrections": [],
+   "note": "870 min of work vs a 660 min maximum day (540 shift + 120 overtime cap); dropping the two longest jobs (210 min) still leaves 660 min of work plus non-zero travel, so at least 3 jobs cannot be served"
+  },
+  {
+   "id": "I04",
+   "category": "infeasible",
+   "today": "2026-12-14",
+   "request": "Wednesday, 3 vans, Priya and Ravi and Kiran are all off.",
+   "expected": {
+    "date": "2026-12-16",
+    "van_count": 3,
+    "stated_job_count": null,
+    "unavailable": [
+     "T1",
+     "T4",
+     "T7"
+    ],
+    "priority_overrides": {},
+    "zone_deadlines": {},
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [
+    "J19"
+   ],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": ""
+  },
+  {
+   "id": "I05",
+   "category": "infeasible",
+   "today": "2026-12-14",
+   "request": "Tomorrow 4 vans; the Hinjewadi gas check must be finished by 9am.",
+   "expected": {
+    "date": "2026-12-15",
+    "van_count": 4,
+    "stated_job_count": null,
+    "unavailable": [],
+    "priority_overrides": {},
+    "zone_deadlines": {
+     "HIN": "09:00"
+    },
+    "senior_jobs": [],
+    "cancelled": [],
+    "clarify_fields": []
+   },
+   "clarify_answers": [],
+   "expected_unservable": [
+    "J06"
+   ],
+   "min_unservable": 0,
+   "corrections": [],
+   "note": ""
+  }
+ ]
+}

@@ -66,7 +66,10 @@ def get_technicians(date: str) -> list[dict]:
     )
 )
 def get_jobs(date: str) -> list[dict]:
-    return data.jobs_for_date(date)
+    jobs = data.jobs_for_date(date)
+    if os.environ.get("DISPATCH_BLANK_NOTES") == "1":  # eval control arm for the injection test
+        jobs = [{**j, "notes": ""} for j in jobs]
+    return jobs
 
 
 @server.tool(

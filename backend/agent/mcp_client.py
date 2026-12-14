@@ -88,3 +88,11 @@ def bridge() -> McpBridge:
 
 async def call_tool(name: str, **args):
     return await bridge().call(name, **args)
+
+
+async def reset_bridge() -> None:
+    """Restart the MCP server subprocess (evals flip server env such as DISPATCH_BLANK_NOTES)."""
+    loop = asyncio.get_running_loop()
+    b = _bridges.pop(id(loop), None)
+    if b:
+        await b.close()
