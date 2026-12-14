@@ -1,0 +1,118 @@
+{
+ "zones": [
+  {
+   "id": "KP",
+   "name": "Koregaon Park"
+  },
+  {
+   "id": "BAN",
+   "name": "Baner"
+  },
+  {
+   "id": "KOT",
+   "name": "Kothrud"
+  },
+  {
+   "id": "HIN",
+   "name": "Hinjewadi"
+  },
+  {
+   "id": "VIM",
+   "name": "Viman Nagar"
+  },
+  {
+   "id": "HAD",
+   "name": "Hadapsar"
+  },
+  {
+   "id": "AUN",
+   "name": "Aundh"
+  },
+  {
+   "id": "SHI",
+   "name": "Shivajinagar"
+  }
+ ],
+ "travel_minutes": {
+  "KP": {
+   "KP": 5,
+   "BAN": 35,
+   "KOT": 30,
+   "HIN": 45,
+   "VIM": 15,
+   "HAD": 20,
+   "AUN": 25,
+   "SHI": 15
+  },
+  "BAN": {
+   "KP": 35,
+   "BAN": 5,
+   "KOT": 25,
+   "HIN": 15,
+   "VIM": 40,
+   "HAD": 45,
+   "AUN": 10,
+   "SHI": 20
+  },
+  "KOT": {
+   "KP": 30,
+   "BAN": 25,
+   "KOT": 5,
+   "HIN": 30,
+   "VIM": 35,
+   "HAD": 35,
+   "AUN": 20,
+   "SHI": 15
+  },
+  "HIN": {
+   "KP": 45,
+   "BAN": 15,
+   "KOT": 30,
+   "HIN": 5,
+   "VIM": 50,
+   "HAD": 55,
+   "AUN": 20,
+   "SHI": 30
+  },
+  "VIM": {
+   "KP": 15,
+   "BAN": 40,
+   "KOT": 35,
+   "HIN": 50,
+   "VIM": 5,
+   "HAD": 20,
+   "AUN": 30,
+   "SHI": 20
+  },
+  "HAD": {
+   "KP": 20,
+   "BAN": 45,
+   "KOT": 35,
+   "HIN": 55,
+   "VIM": 20,
+   "HAD": 5,
+   "AUN": 35,
+   "SHI": 25
+  },
+  "AUN": {
+   "KP": 25,
+   "BAN": 10,
+   "KOT": 20,
+   "HIN": 20,
+   "VIM": 30,
+   "HAD": 35,
+   "AUN": 5,
+   "SHI": 15
+  },
+  "SHI": {
+   "KP": 15,
+   "BAN": 20,
+   "KOT": 15,
+   "HIN": 30,
+   "VIM": 20,
+   "HAD": 25,
+   "AUN": 15,
+   "SHI": 5
+  }
+ }
+}

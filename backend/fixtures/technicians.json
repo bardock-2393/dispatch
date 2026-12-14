@@ -1,0 +1,10 @@
+[
+ {"id":"T1","name":"Ravi","skills":["boiler","gas_safe","drains"],"home_zone":"KP","shift_start":"09:00","shift_end":"18:00","level":"senior","days_off":[]},
+ {"id":"T2","name":"Meena","skills":["drains","install"],"home_zone":"BAN","shift_start":"09:00","shift_end":"18:00","level":"senior","days_off":[]},
+ {"id":"T3","name":"Arjun","skills":["boiler","install"],"home_zone":"KOT","shift_start":"09:00","shift_end":"18:00","level":"junior","days_off":[]},
+ {"id":"T4","name":"Priya","skills":["boiler","gas_safe"],"home_zone":"VIM","shift_start":"08:00","shift_end":"17:00","level":"senior","days_off":["2026-12-17"]},
+ {"id":"T5","name":"Sanjay","skills":["drains"],"home_zone":"HAD","shift_start":"09:00","shift_end":"18:00","level":"junior","days_off":[]},
+ {"id":"T6","name":"Farah","skills":["install","drains"],"home_zone":"AUN","shift_start":"10:00","shift_end":"19:00","level":"junior","days_off":["2026-12-16"]},
+ {"id":"T7","name":"Kiran","skills":["boiler","drains","gas_safe"],"home_zone":"HIN","shift_start":"09:00","shift_end":"18:00","level":"senior","days_off":["2026-12-17"]},
+ {"id":"T8","name":"Dev","skills":["drains","install","boiler"],"home_zone":"SHI","shift_start":"09:00","shift_end":"18:00","level":"junior","days_off":[]}
+]

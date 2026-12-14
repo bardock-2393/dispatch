@@ -1,0 +1,9 @@
+{
+  "currency": "INR",
+  "labour_rate_per_hour": 600,
+  "travel_rate_per_minute": 8,
+  "overtime_multiplier": 1.5,
+  "late_penalty": 1500,
+  "max_overtime_minutes": 120,
+  "_notes": "max_overtime_minutes is a hard cap we added (not in the brief): a route ending later than shift_end + cap is infeasible, not merely expensive."
+}
