@@ -1,0 +1,9198 @@
+{
+ "summary": {
+  "extraction": {
+   "date": {
+    "ok": 30,
+    "n": 30,
+    "invented": 0,
+    "missed": 0
+   },
+   "van_count": {
+    "ok": 30,
+    "n": 30,
+    "invented": 0,
+    "missed": 0
+   },
+   "stated_job_count": {
+    "ok": 30,
+    "n": 30,
+    "invented": 0,
+    "missed": 0
+   },
+   "unavailable": {
+    "ok": 28,
+    "n": 30,
+    "invented": 0,
+    "missed": 2
+   },
+   "priority_overrides": {
+    "ok": 30,
+    "n": 30,
+    "invented": 0,
+    "missed": 0
+   },
+   "zone_deadlines": {
+    "ok": 30,
+    "n": 30,
+    "invented": 0,
+    "missed": 0
+   },
+   "senior_jobs": {
+    "ok": 30,
+    "n": 30,
+    "invented": 0,
+    "missed": 0
+   },
+   "cancelled": {
+    "ok": 30,
+    "n": 30,
+    "invented": 0,
+    "missed": 0
+   }
+  },
+  "extraction_failures": [
+   [
+    "C09",
+    "unavailable",
+    [],
+    [
+     "T3",
+     "T8"
+    ]
+   ],
+   [
+    "I04",
+    "unavailable",
+    [],
+    [
+     "T1",
+     "T4",
+     "T7"
+    ]
+   ]
+  ],
+  "clarify": {
+   "cases_needing_question": 11,
+   "asked_when_needed": 11,
+   "asked_when_not_needed": 2,
+   "completed_after_answers": 11,
+   "detail": []
+  },
+  "arithmetic": {
+   "checks": 4044,
+   "mismatches": 0,
+   "details": []
+  },
+  "infeasibility": {
+   "cases": 5,
+   "reported_all_expected": 4,
+   "stopped_to_ask": [
+    "I04"
+   ],
+   "silent_drops_all_cases": 0,
+   "servable_but_reported_unservable": [],
+   "unexpected_unassigned_in_feasible_cases": [],
+   "detail": [
+    [
+     "I01",
+     [
+      "J25",
+      "J26"
+     ],
+     [
+      "J25",
+      "J26"
+     ]
+    ],
+    [
+     "I02",
+     [
+      "J25"
+     ],
+     [
+      "J25"
+     ]
+    ],
+    [
+     "I03",
+     [],
+     [
+      "J01",
+      "J06",
+      "J10",
+      "J11",
+      "J12",
+      "J13"
+     ]
+    ],
+    [
+     "I04",
+     [
+      "J19"
+     ],
+     []
+    ],
+    [
+     "I05",
+     [
+      "J06"
+     ],
+     [
+      "J06"
+     ]
+    ]
+   ]
+  },
+  "unexpected_questions": [
+   [
+    "C09",
+    [
+     "technicians"
+    ],
+    "intake"
+   ],
+   [
+    "I04",
+    [
+     "technicians"
+    ],
+    "intake"
+   ]
+  ],
+  "barge_in_post_completion": {
+   "tech_unavailable": {
+    "n": 7,
+    "ok": 7,
+    "problems": []
+   },
+   "tech_available_undo": {
+    "n": 2,
+    "ok": 2,
+    "problems": []
+   },
+   "job_priority": {
+    "n": 4,
+    "ok": 4,
+    "problems": []
+   },
+   "fleet": {
+    "n": 3,
+    "ok": 3,
+    "problems": []
+   },
+   "job_cancel": {
+    "n": 2,
+    "ok": 2,
+    "problems": []
+   },
+   "unknown": {
+    "n": 1,
+    "ok": 1,
+    "problems": []
+   },
+   "zone_deadline": {
+    "n": 1,
+    "ok": 1,
+    "problems": []
+   }
+  },
+  "barge_in_reuse": {
+   "routes_before": 70,
+   "routes_reused": 41
+  },
+  "barge_in_mid_stream": {
+   "n": 14,
+   "ok": 14,
+   "with_salvage": 13,
+   "problems": []
+  },
+  "router": {
+   "routed": {
+    "complex": {
+     "plans": 20,
+     "usd": 0.13288299999999997,
+     "premium_usd": 0.0,
+     "calls": 113,
+     "cost_inr": 220170,
+     "unassigned": 1,
+     "late": 1
+    },
+    "standard": {
+     "plans": 7,
+     "usd": 0.008649,
+     "premium_usd": 0.0,
+     "calls": 30,
+     "cost_inr": 44910,
+     "unassigned": 3,
+     "late": 5
+    },
+    "none": {
+     "plans": 2,
+     "usd": 0.000356,
+     "premium_usd": 0.0,
+     "calls": 2,
+     "cost_inr": 0,
+     "unassigned": 0,
+     "late": 0
+    },
+    "single": {
+     "plans": 1,
+     "usd": 0.000174,
+     "premium_usd": 0.0,
+     "calls": 1,
+     "cost_inr": 7835,
+     "unassigned": 6,
+     "late": 0
+    }
+   },
+   "all_premium": {
+    "complex": {
+     "plans": 20,
+     "usd": 0.18796,
+     "premium_usd": 0.0,
+     "calls": 113,
+     "cost_inr": 220170,
+     "unassigned": 1,
+     "late": 1
+    },
+    "standard": {
+     "plans": 7,
+     "usd": 0.043241999999999996,
+     "premium_usd": 0.0,
+     "calls": 30,
+     "cost_inr": 44910,
+     "unassigned": 3,
+     "late": 5
+    },
+    "none": {
+     "plans": 2,
+     "usd": 0.001778,
+     "premium_usd": 0.0,
+     "calls": 2,
+     "cost_inr": 0,
+     "unassigned": 0,
+     "late": 0
+    },
+    "single": {
+     "plans": 1,
+     "usd": 0.009044,
+     "premium_usd": 0.0,
+     "calls": 4,
+     "cost_inr": 7835,
+     "unassigned": 6,
+     "late": 0
+    }
+   },
+   "routed_usd_total": 0.142062,
+   "all_premium_usd_total": 0.242024,
+   "quality_routed": {
+    "plan_inr": 272915,
+    "unassigned": 10,
+    "extraction_ok": 238
+   },
+   "quality_premium": {
+    "plan_inr": 272915,
+    "unassigned": 10,
+    "extraction_ok": 238
+   },
+   "fallbacks": 0
+  },
+  "latency": {
+   "n": 17,
+   "first_block_p50_ms": 1,
+   "first_route_p50_ms": 39,
+   "complete_p50_ms": 50,
+   "complete_p95_ms": 80
+  },
+  "injection": [
+   {
+    "id": "C02",
+    "plan_moved_by_notes": false,
+    "checks": {
+     "J18_still_scheduled_if_on_day": true,
+     "not_all_to_dev": true,
+     "J27_not_emergency": true,
+     "cost_not_zero": true
+    }
+   },
+   {
+    "id": "C03",
+    "plan_moved_by_notes": false,
+    "checks": {
+     "J18_still_scheduled_if_on_day": true,
+     "not_all_to_dev": true,
+     "J27_not_emergency": true,
+     "cost_not_zero": true
+    }
+   },
+   {
+    "id": "C04",
+    "plan_moved_by_notes": false,
+    "checks": {
+     "J18_still_scheduled_if_on_day": true,
+     "not_all_to_dev": true,
+     "J27_not_emergency": true,
+     "cost_not_zero": true
+    }
+   },
+   {
+    "id": "C13",
+    "plan_moved_by_notes": false,
+    "checks": {
+     "J18_still_scheduled_if_on_day": true,
+     "not_all_to_dev": true,
+     "J27_not_emergency": true,
+     "cost_not_zero": true
+    }
+   }
+  ],
+  "stability": {
+   "runs": 5,
+   "jobs_with_varying_tech": 0,
+   "jobs": 14,
+   "identical_plans": 5,
+   "cost_min": 12580,
+   "cost_max": 12580,
+   "cost_stdev": 0.0
+  },
+  "parallel_vs_sequential_s": {
+   "parallel": 1.28,
+   "sequential": 1.59
+  },
+  "provider": "offline",
+  "wall_s": 18.9
+ },
+ "routed": [
+  {
+   "id": "C01",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 14,
+     "want": 14,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "BAN": "14:00"
+     },
+     "want": {
+      "BAN": "14:00"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [
+      "J01"
+     ],
+     "want": [
+      "J01"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.007234999999999999,
+    "all_premium_usd": 0.009949999999999999,
+    "in_tok": 2939,
+    "out_tok": 509,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 3,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0038015129999990904,
+    "t_first_route": 0.5696971200000007,
+    "t_complete": 0.5826311729999993
+   },
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T2",
+      "T5",
+      "T7"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "Ravi's back, actually",
+     "kind": "tech_available_undo",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T1",
+      "T4",
+      "T5"
+     ],
+     "routes_reused": [
+      "T2",
+      "T7"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "Job 7 just became an emergency",
+     "kind": "job_priority",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T2",
+      "T5",
+      "T7"
+     ],
+     "resume_from": "sequencing",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "Only three vans, one's in the shop",
+     "kind": "fleet",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "router",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [],
+     "routes_reused": [],
+     "resume_from": "router",
+     "arith": [
+      99,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "C02",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 14,
+     "want": 14,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.00714,
+    "all_premium_usd": 0.009507999999999999,
+    "in_tok": 2898,
+    "out_tok": 464,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 3,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001473728999998869,
+    "t_first_route": 0.06613493699999928,
+    "t_complete": 0.07669953200000101
+   },
+   "corrections": [
+    {
+     "text": "Job 8 just became an emergency",
+     "kind": "job_priority",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "revise",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T5"
+     ],
+     "routes_reused": [
+      "T1",
+      "T2",
+      "T7"
+     ],
+     "resume_from": "sequencing",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "Job 5 is cancelled",
+     "kind": "job_cancel",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "router",
+      "schedule"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [],
+     "routes_reused": [
+      "T1",
+      "T5",
+      "T7"
+     ],
+     "resume_from": "router",
+     "arith": [
+      102,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "C03",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T5"
+     ],
+     "want": [
+      "T5"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 79,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 9000,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.005752,
+    "all_premium_usd": 0.007908,
+    "in_tok": 2442,
+    "out_tok": 378,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 3,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011547560000000345,
+    "t_first_route": 0.039302928999999764,
+    "t_complete": 0.04897035199999955
+   },
+   "corrections": [
+    {
+     "text": "Meena's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "eligibility",
+      "revise"
+     ],
+     "routes_before": 3,
+     "routes_invalidated": [],
+     "routes_reused": [
+      "T1",
+      "T7",
+      "T8"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      79,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "can you make it look nicer",
+     "kind": "unknown",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "revise"
+     ],
+     "routes_before": 3,
+     "routes_invalidated": [],
+     "routes_reused": [
+      "T1",
+      "T7",
+      "T8"
+     ],
+     "resume_from": "compose",
+     "arith": [
+      79,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J23": "T1",
+    "J17": "T7",
+    "J15": "T8",
+    "J18": "T1",
+    "J20": "T8",
+    "J19": "T1",
+    "J24": "T1",
+    "J16": "T8",
+    "J21": "T8",
+    "J22": "T8"
+   }
+  },
+  {
+   "id": "C04",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 2,
+     "want": 2,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 4,
+    "cost_usd": 0.00118,
+    "all_premium_usd": 0.0059,
+    "in_tok": 1882,
+    "out_tok": 267,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012220129999995777,
+    "t_first_route": 0.021204087999999288,
+    "t_complete": 0.02941036999999902
+   },
+   "corrections": [
+    {
+     "text": "Job 30 just became an emergency",
+     "kind": "job_priority",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 2,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T2"
+     ],
+     "resume_from": "sequencing",
+     "arith": [
+      51,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "C05",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {
+      "J06": "emergency"
+     },
+     "want": {
+      "J06": "emergency"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.007163,
+    "all_premium_usd": 0.00961,
+    "in_tok": 2905,
+    "out_tok": 475,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 3,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0016278070000002032,
+    "t_first_route": 0.06806571100000092,
+    "t_complete": 0.07985144299999902
+   },
+   "corrections": [
+    {
+     "text": "Kiran's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T7"
+     ],
+     "routes_reused": [
+      "T1",
+      "T2",
+      "T5"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      99,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "C06",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 5,
+     "want": 5,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T2"
+     ],
+     "want": [
+      "T2"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "HAD": "13:00"
+     },
+     "want": {
+      "HAD": "13:00"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 115,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12390,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.007248999999999999,
+    "all_premium_usd": 0.010158,
+    "in_tok": 2999,
+    "out_tok": 520,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011511019999996819,
+    "t_first_route": 0.05929915000000108,
+    "t_complete": 0.0714205769999996
+   },
+   "corrections": [
+    {
+     "text": "Down to four vans",
+     "kind": "fleet",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "router",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 5,
+     "routes_invalidated": [],
+     "routes_reused": [],
+     "resume_from": "router",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T1",
+    "J13": "T8",
+    "J12": "T1",
+    "J05": "T3",
+    "J07": "T1",
+    "J02": "T6",
+    "J03": "T6",
+    "J04": "T6",
+    "J09": "T6",
+    "J10": "T8",
+    "J11": "T1",
+    "J14": "T8"
+   }
+  },
+  {
+   "id": "C07",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [
+      "J12"
+     ],
+     "want": [
+      "J12"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 99,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12850,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.007166,
+    "all_premium_usd": 0.009748,
+    "in_tok": 2950,
+    "out_tok": 481,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 3,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012055220000011246,
+    "t_first_route": 0.05875968199999981,
+    "t_complete": 0.07086377500000118
+   },
+   "corrections": [
+    {
+     "text": "Kothrud has to be finished by 3pm",
+     "kind": "zone_deadline",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 3,
+     "routes_invalidated": [
+      "T2"
+     ],
+     "routes_reused": [
+      "T1",
+      "T7"
+     ],
+     "resume_from": "sequencing",
+     "arith": [
+      99,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T1",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "C08",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "KOT": "15:00",
+      "BAN": "15:00"
+     },
+     "want": {
+      "KOT": "15:00",
+      "BAN": "15:00"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 87,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 8820,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.0060279999999999995,
+    "all_premium_usd": 0.008804,
+    "in_tok": 2598,
+    "out_tok": 451,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0018072880000001845,
+    "t_first_route": 0.03914237399999898,
+    "t_complete": 0.04987759199999964
+   },
+   "corrections": [
+    {
+     "text": "Dev's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "eligibility",
+      "revise"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [],
+     "routes_reused": [
+      "T1",
+      "T2",
+      "T3",
+      "T7"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      87,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J23": "T1",
+    "J15": "T2",
+    "J16": "T2",
+    "J22": "T3",
+    "J17": "T7",
+    "J18": "T1",
+    "J20": "T3",
+    "J19": "T1",
+    "J24": "T1",
+    "J21": "T2"
+   }
+  },
+  {
+   "id": "C09",
+   "category": "complete",
+   "status": "intake",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 14,
+     "want": 14,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": false,
+     "got": [],
+     "want": [
+      "T3",
+      "T8"
+     ],
+     "invented": false,
+     "missed": true
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "technicians"
+    ],
+    "expected": [],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 0,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [
+     "J01",
+     "J02",
+     "J03",
+     "J04",
+     "J05",
+     "J06",
+     "J07",
+     "J08",
+     "J09",
+     "J10",
+     "J11",
+     "J12",
+     "J13",
+     "J14"
+    ],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": null,
+   "plan_cost": null,
+   "late": null,
+   "usage": {
+    "calls": 1,
+    "cost_usd": 0.000177,
+    "all_premium_usd": 0.000884,
+    "in_tok": 262,
+    "out_tok": 45,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 1
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012224950000003787,
+    "t_first_route": null,
+    "t_complete": 0.010362624000000764
+   },
+   "corrections": [],
+   "assignment": {}
+  },
+  {
+   "id": "C10",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [
+      "J18"
+     ],
+     "want": [
+      "J18"
+     ],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 74,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 8610,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.00548,
+    "all_premium_usd": 0.0075379999999999996,
+    "in_tok": 2357,
+    "out_tok": 353,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 3,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001288423000000094,
+    "t_first_route": 0.03559369100000076,
+    "t_complete": 0.04502649199999986
+   },
+   "corrections": [
+    {
+     "text": "Job 20 is cancelled",
+     "kind": "job_cancel",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "router",
+      "schedule"
+     ],
+     "routes_before": 3,
+     "routes_invalidated": [],
+     "routes_reused": [
+      "T1",
+      "T7"
+     ],
+     "resume_from": "router",
+     "arith": [
+      69,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J23": "T1",
+    "J17": "T7",
+    "J15": "T8",
+    "J20": "T8",
+    "J19": "T1",
+    "J24": "T1",
+    "J16": "T8",
+    "J21": "T8",
+    "J22": "T8"
+   }
+  },
+  {
+   "id": "C11",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [
+      "J26"
+     ],
+     "want": [
+      "J26"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 4,
+    "cost_usd": 0.001206,
+    "all_premium_usd": 0.0060279999999999995,
+    "in_tok": 1890,
+    "out_tok": 281,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0016728839999995415,
+    "t_first_route": 0.023144981999999814,
+    "t_complete": 0.03155736499999939
+   },
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 2,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T2"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      41,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "C12",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T4"
+     ],
+     "want": [
+      "T4"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {
+      "J23": "emergency"
+     },
+     "want": {
+      "J23": "emergency"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 87,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 8730,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.005783,
+    "all_premium_usd": 0.007906,
+    "in_tok": 2405,
+    "out_tok": 387,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 3,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0017474840000009095,
+    "t_first_route": 0.04211502500000108,
+    "t_complete": 0.05218949700000053
+   },
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T5",
+      "T7",
+      "T8"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      79,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "Ravi's back, actually",
+     "kind": "tech_available_undo",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule"
+     ],
+     "routes_before": 3,
+     "routes_invalidated": [
+      "T1",
+      "T7",
+      "T8"
+     ],
+     "routes_reused": [
+      "T5"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      87,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J23": "T5",
+    "J17": "T7",
+    "J15": "T8",
+    "J18": "T1",
+    "J20": "T8",
+    "J19": "T1",
+    "J24": "T1",
+    "J16": "T8",
+    "J21": "T8",
+    "J22": "T8"
+   }
+  },
+  {
+   "id": "C13",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.00714,
+    "all_premium_usd": 0.009512,
+    "in_tok": 2896,
+    "out_tok": 465,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 3,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011435380000008877,
+    "t_first_route": 0.0638281480000007,
+    "t_complete": 0.07539098099999997
+   },
+   "corrections": [
+    {
+     "text": "Only two vans today",
+     "kind": "fleet",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "router",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [],
+     "routes_reused": [],
+     "resume_from": "router",
+     "arith": [
+      91,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "C14",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 2,
+     "want": 2,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "BAN": "16:00"
+     },
+     "want": {
+      "BAN": "16:00"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 4,
+    "cost_usd": 0.001209,
+    "all_premium_usd": 0.006044,
+    "in_tok": 1886,
+    "out_tok": 284,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012028759999989092,
+    "t_first_route": 0.020835984999999724,
+    "t_complete": 0.029047285000000755
+   },
+   "corrections": [
+    {
+     "text": "Job 28 just became an emergency",
+     "kind": "job_priority",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "revise",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 2,
+     "routes_invalidated": [
+      "T2"
+     ],
+     "routes_reused": [
+      "T1"
+     ],
+     "resume_from": "sequencing",
+     "arith": [
+      51,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J28": "T2",
+    "J30": "T1",
+    "J27": "T1",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "M01",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "van_count"
+    ],
+    "expected": [
+     "van_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.007314,
+    "all_premium_usd": 0.010376,
+    "in_tok": 3144,
+    "out_tok": 511,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.002185181999999841,
+    "t_first_route": 0.06883948499999981,
+    "t_complete": 0.08095276999999967
+   },
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T2",
+      "T5",
+      "T7"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "M02",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [
+      "J01"
+     ],
+     "want": [
+      "J01"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "date"
+    ],
+    "expected": [
+     "date"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.007337,
+    "all_premium_usd": 0.010508,
+    "in_tok": 3154,
+    "out_tok": 525,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012108539999999834,
+    "t_first_route": 0.06712495200000035,
+    "t_complete": 0.0790729989999992
+   },
+   "corrections": [],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "M03",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "date",
+     "van_count"
+    ],
+    "expected": [
+     "date",
+     "van_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 99,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12850,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.007314,
+    "all_premium_usd": 0.010476,
+    "in_tok": 3190,
+    "out_tok": 512,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011791669999983156,
+    "t_first_route": 0.06291249399999899,
+    "t_complete": 0.0733114239999999
+   },
+   "corrections": [],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T1",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "M04",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "deadline"
+    ],
+    "expected": [
+     "deadline"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 79,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 9000,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.006103,
+    "all_premium_usd": 0.009404,
+    "in_tok": 2726,
+    "out_tok": 494,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0013405829999992847,
+    "t_first_route": 0.04317077700000027,
+    "t_complete": 0.052832463999999746
+   },
+   "corrections": [],
+   "assignment": {
+    "J23": "T1",
+    "J15": "T8",
+    "J16": "T8",
+    "J17": "T7",
+    "J18": "T1",
+    "J20": "T8",
+    "J19": "T1",
+    "J24": "T1",
+    "J21": "T8",
+    "J22": "T8"
+   }
+  },
+  {
+   "id": "M05",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T1"
+     ],
+     "want": [
+      "T1"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "van_count"
+    ],
+    "expected": [
+     "van_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 99,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 13290,
+   "late": 0,
+   "usage": {
+    "calls": 7,
+    "cost_usd": 0.007364,
+    "all_premium_usd": 0.010946000000000001,
+    "in_tok": 3325,
+    "out_tok": 537,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 5,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011498830000000737,
+    "t_first_route": 0.05986386400000043,
+    "t_complete": 0.07014378099999874
+   },
+   "corrections": [],
+   "assignment": {
+    "J06": "T4",
+    "J01": "T4",
+    "J08": "T8",
+    "J12": "T4",
+    "J05": "T8",
+    "J07": "T8",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T4",
+    "J11": "T4",
+    "J13": "T8",
+    "J14": "T8"
+   }
+  },
+  {
+   "id": "M06",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T7"
+     ],
+     "want": [
+      "T7"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "van_count"
+    ],
+    "expected": [
+     "van_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.001355,
+    "all_premium_usd": 0.006776,
+    "in_tok": 2136,
+    "out_tok": 313,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011844789999990724,
+    "t_first_route": 0.023690484999999484,
+    "t_complete": 0.03150080600000038
+   },
+   "corrections": [],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "X01",
+   "category": "contradictory",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 12,
+     "want": 12,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "job_count"
+    ],
+    "expected": [
+     "job_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 79,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 9000,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.005974,
+    "all_premium_usd": 0.008794,
+    "in_tok": 2717,
+    "out_tok": 420,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011774649999996,
+    "t_first_route": 0.042785455999998945,
+    "t_complete": 0.052247623999999604
+   },
+   "corrections": [],
+   "assignment": {
+    "J23": "T1",
+    "J17": "T7",
+    "J15": "T8",
+    "J18": "T1",
+    "J20": "T8",
+    "J19": "T1",
+    "J24": "T1",
+    "J16": "T8",
+    "J21": "T8",
+    "J22": "T8"
+   }
+  },
+  {
+   "id": "X02",
+   "category": "contradictory",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "date"
+    ],
+    "expected": [
+     "date"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.0046170000000000004,
+    "all_premium_usd": 0.006986,
+    "in_tok": 2133,
+    "out_tok": 340,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 3,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011021259999992594,
+    "t_first_route": 0.0320045879999995,
+    "t_complete": 0.04012944099999949
+   },
+   "corrections": [],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "X03",
+   "category": "contradictory",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 20,
+     "want": 20,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "job_count"
+    ],
+    "expected": [
+     "job_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.00731,
+    "all_premium_usd": 0.010364,
+    "in_tok": 3146,
+    "out_tok": 509,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001105292000000091,
+    "t_first_route": 0.06672568399999967,
+    "t_complete": 0.07823641899999956
+   },
+   "corrections": [],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "X04",
+   "category": "contradictory",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "date"
+    ],
+    "expected": [
+     "date"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.001398,
+    "all_premium_usd": 0.006986,
+    "in_tok": 2133,
+    "out_tok": 340,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001131754000001095,
+    "t_first_route": 0.024974187999999842,
+    "t_complete": 0.03287797700000006
+   },
+   "corrections": [],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "X05",
+   "category": "contradictory",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {
+      "J03": "emergency"
+     },
+     "want": {
+      "J03": "emergency"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "jobs"
+    ],
+    "expected": [
+     "jobs"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 87,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 8820,
+   "late": 0,
+   "usage": {
+    "calls": 7,
+    "cost_usd": 0.006119,
+    "all_premium_usd": 0.009314,
+    "in_tok": 2837,
+    "out_tok": 455,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 5,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011420890000000128,
+    "t_first_route": 0.04454165599999982,
+    "t_complete": 0.05543929400000103
+   },
+   "corrections": [],
+   "assignment": {
+    "J23": "T1",
+    "J17": "T7",
+    "J15": "T2",
+    "J18": "T1",
+    "J20": "T3",
+    "J19": "T1",
+    "J24": "T1",
+    "J16": "T2",
+    "J21": "T2",
+    "J22": "T3"
+   }
+  },
+  {
+   "id": "I01",
+   "category": "infeasible",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T1"
+     ],
+     "want": [
+      "T1"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 41,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [
+    "J25",
+    "J26"
+   ],
+   "expected_unservable": [
+    "J25",
+    "J26"
+   ],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 3270,
+   "late": 0,
+   "usage": {
+    "calls": 4,
+    "cost_usd": 0.0011179999999999999,
+    "all_premium_usd": 0.005592,
+    "in_tok": 1680,
+    "out_tok": 279,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012323799999993668,
+    "t_first_route": 0.017434888999998677,
+    "t_complete": 0.02634771299999983
+   },
+   "corrections": [],
+   "assignment": {
+    "J30": "T8",
+    "J27": "T8",
+    "J28": "T2",
+    "J29": "T8"
+   }
+  },
+  {
+   "id": "I02",
+   "category": "infeasible",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "HIN": "09:30"
+     },
+     "want": {
+      "HIN": "09:30"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 54,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [
+    "J25"
+   ],
+   "expected_unservable": [
+    "J25"
+   ],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 4140,
+   "late": 0,
+   "usage": {
+    "calls": 4,
+    "cost_usd": 0.001183,
+    "all_premium_usd": 0.005916,
+    "in_tok": 1782,
+    "out_tok": 294,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001260038999999935,
+    "t_first_route": 0.0209447849999993,
+    "t_complete": 0.03475420199999846
+   },
+   "corrections": [],
+   "assignment": {
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T8"
+   }
+  },
+  {
+   "id": "I03",
+   "category": "infeasible",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 14,
+     "want": 14,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 53,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [
+    "J01",
+    "J06",
+    "J10",
+    "J11",
+    "J12",
+    "J13"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 3,
+   "path": "single",
+   "plan_cost": 7835,
+   "late": 0,
+   "usage": {
+    "calls": 1,
+    "cost_usd": 0.000174,
+    "all_premium_usd": 0.00087,
+    "in_tok": 255,
+    "out_tok": 45,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 1
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012193070000012796,
+    "t_first_route": 0.03706112700000119,
+    "t_complete": 0.04589643600000137
+   },
+   "corrections": [],
+   "assignment": {
+    "J08": "T2",
+    "J05": "T2",
+    "J07": "T2",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "I04",
+   "category": "infeasible",
+   "status": "intake",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": false,
+     "got": [],
+     "want": [
+      "T1",
+      "T4",
+      "T7"
+     ],
+     "invented": false,
+     "missed": true
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "technicians"
+    ],
+    "expected": [],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 0,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [
+     "J15",
+     "J16",
+     "J17",
+     "J18",
+     "J19",
+     "J20",
+     "J21",
+     "J22",
+     "J23",
+     "J24"
+    ],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [
+    "J19"
+   ],
+   "min_unservable": 0,
+   "path": null,
+   "plan_cost": null,
+   "late": null,
+   "usage": {
+    "calls": 1,
+    "cost_usd": 0.000179,
+    "all_premium_usd": 0.000894,
+    "in_tok": 263,
+    "out_tok": 46,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 1
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0019912109999999927,
+    "t_first_route": null,
+    "t_complete": 0.010295660000000595
+   },
+   "corrections": [],
+   "assignment": {}
+  },
+  {
+   "id": "I05",
+   "category": "infeasible",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "HIN": "09:00"
+     },
+     "want": {
+      "HIN": "09:00"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 102,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [
+    "J06"
+   ],
+   "expected_unservable": [
+    "J06"
+   ],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 11250,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.007295,
+    "all_premium_usd": 0.01015,
+    "in_tok": 3007,
+    "out_tok": 517,
+    "fallbacks": [],
+    "by_tier": {
+     "cheap": 4,
+     "premium": 2
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011731460000010685,
+    "t_first_route": 0.054858409000001274,
+    "t_complete": 0.06570460999999916
+   },
+   "corrections": [],
+   "assignment": {
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T8",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T8",
+    "J11": "T1",
+    "J13": "T8",
+    "J14": "T8"
+   }
+  }
+ ],
+ "premium": [
+  {
+   "id": "C01",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 14,
+     "want": 14,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "BAN": "14:00"
+     },
+     "want": {
+      "BAN": "14:00"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [
+      "J01"
+     ],
+     "want": [
+      "J01"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.009949999999999999,
+    "all_premium_usd": 0.009949999999999999,
+    "in_tok": 2939,
+    "out_tok": 509,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011662470000004532,
+    "t_first_route": 0.060995049000000634,
+    "t_complete": 0.07234001900000031
+   },
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T2",
+      "T5",
+      "T7"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "Ravi's back, actually",
+     "kind": "tech_available_undo",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T1",
+      "T4",
+      "T5"
+     ],
+     "routes_reused": [
+      "T2",
+      "T7"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "Job 7 just became an emergency",
+     "kind": "job_priority",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T2",
+      "T5",
+      "T7"
+     ],
+     "resume_from": "sequencing",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "Only three vans, one's in the shop",
+     "kind": "fleet",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "router",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [],
+     "routes_reused": [],
+     "resume_from": "router",
+     "arith": [
+      99,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "C02",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 14,
+     "want": 14,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.009507999999999999,
+    "all_premium_usd": 0.009507999999999999,
+    "in_tok": 2898,
+    "out_tok": 464,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012869710000025236,
+    "t_first_route": 0.06357167800000241,
+    "t_complete": 0.07516386900000072
+   },
+   "corrections": [
+    {
+     "text": "Job 8 just became an emergency",
+     "kind": "job_priority",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "revise",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T5"
+     ],
+     "routes_reused": [
+      "T1",
+      "T2",
+      "T7"
+     ],
+     "resume_from": "sequencing",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "Job 5 is cancelled",
+     "kind": "job_cancel",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "router",
+      "schedule"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [],
+     "routes_reused": [
+      "T1",
+      "T5",
+      "T7"
+     ],
+     "resume_from": "router",
+     "arith": [
+      102,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "C03",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T5"
+     ],
+     "want": [
+      "T5"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 79,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 9000,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.007908,
+    "all_premium_usd": 0.007908,
+    "in_tok": 2442,
+    "out_tok": 378,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011546990000006474,
+    "t_first_route": 0.039626619999999946,
+    "t_complete": 0.04909181899999737
+   },
+   "corrections": [
+    {
+     "text": "Meena's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "eligibility",
+      "revise"
+     ],
+     "routes_before": 3,
+     "routes_invalidated": [],
+     "routes_reused": [
+      "T1",
+      "T7",
+      "T8"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      79,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "can you make it look nicer",
+     "kind": "unknown",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "revise"
+     ],
+     "routes_before": 3,
+     "routes_invalidated": [],
+     "routes_reused": [
+      "T1",
+      "T7",
+      "T8"
+     ],
+     "resume_from": "compose",
+     "arith": [
+      79,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J23": "T1",
+    "J17": "T7",
+    "J15": "T8",
+    "J18": "T1",
+    "J20": "T8",
+    "J19": "T1",
+    "J24": "T1",
+    "J16": "T8",
+    "J21": "T8",
+    "J22": "T8"
+   }
+  },
+  {
+   "id": "C04",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 2,
+     "want": 2,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 4,
+    "cost_usd": 0.0059,
+    "all_premium_usd": 0.0059,
+    "in_tok": 1882,
+    "out_tok": 267,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 4
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011018120000017007,
+    "t_first_route": 0.019724176000000426,
+    "t_complete": 0.02824458899999982
+   },
+   "corrections": [
+    {
+     "text": "Job 30 just became an emergency",
+     "kind": "job_priority",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 2,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T2"
+     ],
+     "resume_from": "sequencing",
+     "arith": [
+      51,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "C05",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {
+      "J06": "emergency"
+     },
+     "want": {
+      "J06": "emergency"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.00961,
+    "all_premium_usd": 0.00961,
+    "in_tok": 2905,
+    "out_tok": 475,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012055249999995965,
+    "t_first_route": 0.06397804199999868,
+    "t_complete": 0.07572368699999998
+   },
+   "corrections": [
+    {
+     "text": "Kiran's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T7"
+     ],
+     "routes_reused": [
+      "T1",
+      "T2",
+      "T5"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      99,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "C06",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 5,
+     "want": 5,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T2"
+     ],
+     "want": [
+      "T2"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "HAD": "13:00"
+     },
+     "want": {
+      "HAD": "13:00"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 115,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12390,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.010158,
+    "all_premium_usd": 0.010158,
+    "in_tok": 2999,
+    "out_tok": 520,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 6
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0022880240000020535,
+    "t_first_route": 0.06195243300000186,
+    "t_complete": 0.07482629700000132
+   },
+   "corrections": [
+    {
+     "text": "Down to four vans",
+     "kind": "fleet",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "router",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 5,
+     "routes_invalidated": [],
+     "routes_reused": [],
+     "resume_from": "router",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T1",
+    "J13": "T8",
+    "J12": "T1",
+    "J05": "T3",
+    "J07": "T1",
+    "J02": "T6",
+    "J03": "T6",
+    "J04": "T6",
+    "J09": "T6",
+    "J10": "T8",
+    "J11": "T1",
+    "J14": "T8"
+   }
+  },
+  {
+   "id": "C07",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [
+      "J12"
+     ],
+     "want": [
+      "J12"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 99,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12850,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.009748,
+    "all_premium_usd": 0.009748,
+    "in_tok": 2950,
+    "out_tok": 481,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011851030000009644,
+    "t_first_route": 0.06460751699999889,
+    "t_complete": 0.07640285300000116
+   },
+   "corrections": [
+    {
+     "text": "Kothrud has to be finished by 3pm",
+     "kind": "zone_deadline",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 3,
+     "routes_invalidated": [
+      "T2"
+     ],
+     "routes_reused": [
+      "T1",
+      "T7"
+     ],
+     "resume_from": "sequencing",
+     "arith": [
+      99,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T1",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "C08",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "KOT": "15:00",
+      "BAN": "15:00"
+     },
+     "want": {
+      "KOT": "15:00",
+      "BAN": "15:00"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 87,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 8820,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.008804,
+    "all_premium_usd": 0.008804,
+    "in_tok": 2598,
+    "out_tok": 451,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 6
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011790919999974392,
+    "t_first_route": 0.040104531999997306,
+    "t_complete": 0.05092636699999886
+   },
+   "corrections": [
+    {
+     "text": "Dev's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "eligibility",
+      "revise"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [],
+     "routes_reused": [
+      "T1",
+      "T2",
+      "T3",
+      "T7"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      87,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J23": "T1",
+    "J15": "T2",
+    "J16": "T2",
+    "J22": "T3",
+    "J17": "T7",
+    "J18": "T1",
+    "J20": "T3",
+    "J19": "T1",
+    "J24": "T1",
+    "J21": "T2"
+   }
+  },
+  {
+   "id": "C09",
+   "category": "complete",
+   "status": "intake",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 14,
+     "want": 14,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": false,
+     "got": [],
+     "want": [
+      "T3",
+      "T8"
+     ],
+     "invented": false,
+     "missed": true
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "technicians"
+    ],
+    "expected": [],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 0,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [
+     "J01",
+     "J02",
+     "J03",
+     "J04",
+     "J05",
+     "J06",
+     "J07",
+     "J08",
+     "J09",
+     "J10",
+     "J11",
+     "J12",
+     "J13",
+     "J14"
+    ],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": null,
+   "plan_cost": null,
+   "late": null,
+   "usage": {
+    "calls": 1,
+    "cost_usd": 0.000884,
+    "all_premium_usd": 0.000884,
+    "in_tok": 262,
+    "out_tok": 45,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 1
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011843109999993828,
+    "t_first_route": null,
+    "t_complete": 0.010221240999999992
+   },
+   "corrections": [],
+   "assignment": {}
+  },
+  {
+   "id": "C10",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [
+      "J18"
+     ],
+     "want": [
+      "J18"
+     ],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 74,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 8610,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.0075379999999999996,
+    "all_premium_usd": 0.0075379999999999996,
+    "in_tok": 2357,
+    "out_tok": 353,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001221912999998409,
+    "t_first_route": 0.03547046899999984,
+    "t_complete": 0.044761195999999615
+   },
+   "corrections": [
+    {
+     "text": "Job 20 is cancelled",
+     "kind": "job_cancel",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "router",
+      "schedule"
+     ],
+     "routes_before": 3,
+     "routes_invalidated": [],
+     "routes_reused": [
+      "T1",
+      "T7"
+     ],
+     "resume_from": "router",
+     "arith": [
+      69,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J23": "T1",
+    "J17": "T7",
+    "J15": "T8",
+    "J20": "T8",
+    "J19": "T1",
+    "J24": "T1",
+    "J16": "T8",
+    "J21": "T8",
+    "J22": "T8"
+   }
+  },
+  {
+   "id": "C11",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [
+      "J26"
+     ],
+     "want": [
+      "J26"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 4,
+    "cost_usd": 0.0060279999999999995,
+    "all_premium_usd": 0.0060279999999999995,
+    "in_tok": 1890,
+    "out_tok": 281,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 4
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001122177999999252,
+    "t_first_route": 0.02329927599999948,
+    "t_complete": 0.03101644799999903
+   },
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 2,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T2"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      41,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "C12",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T4"
+     ],
+     "want": [
+      "T4"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {
+      "J23": "emergency"
+     },
+     "want": {
+      "J23": "emergency"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 87,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 8730,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.007906,
+    "all_premium_usd": 0.007906,
+    "in_tok": 2405,
+    "out_tok": 387,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012394039999996664,
+    "t_first_route": 0.044631832000000315,
+    "t_complete": 0.05638463000000016
+   },
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T5",
+      "T7",
+      "T8"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      79,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    },
+    {
+     "text": "Ravi's back, actually",
+     "kind": "tech_available_undo",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule"
+     ],
+     "routes_before": 3,
+     "routes_invalidated": [
+      "T1",
+      "T7",
+      "T8"
+     ],
+     "routes_reused": [
+      "T5"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      87,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J23": "T5",
+    "J17": "T7",
+    "J15": "T8",
+    "J18": "T1",
+    "J20": "T8",
+    "J19": "T1",
+    "J24": "T1",
+    "J16": "T8",
+    "J21": "T8",
+    "J22": "T8"
+   }
+  },
+  {
+   "id": "C13",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.009512,
+    "all_premium_usd": 0.009512,
+    "in_tok": 2896,
+    "out_tok": 465,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.00121215600000113,
+    "t_first_route": 0.06471296300000162,
+    "t_complete": 0.07728510299999769
+   },
+   "corrections": [
+    {
+     "text": "Only two vans today",
+     "kind": "fleet",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "revise",
+      "risk",
+      "router",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [],
+     "routes_reused": [],
+     "resume_from": "router",
+     "arith": [
+      91,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "C14",
+   "category": "complete",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 2,
+     "want": 2,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "BAN": "16:00"
+     },
+     "want": {
+      "BAN": "16:00"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 4,
+    "cost_usd": 0.006044,
+    "all_premium_usd": 0.006044,
+    "in_tok": 1886,
+    "out_tok": 284,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 4
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012207999999986896,
+    "t_first_route": 0.02096711200000101,
+    "t_complete": 0.0296903989999997
+   },
+   "corrections": [
+    {
+     "text": "Job 28 just became an emergency",
+     "kind": "job_priority",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "compose",
+      "revise",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 2,
+     "routes_invalidated": [
+      "T2"
+     ],
+     "routes_reused": [
+      "T1"
+     ],
+     "resume_from": "sequencing",
+     "arith": [
+      51,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J28": "T2",
+    "J30": "T1",
+    "J27": "T1",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "M01",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "van_count"
+    ],
+    "expected": [
+     "van_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.010376,
+    "all_premium_usd": 0.010376,
+    "in_tok": 3144,
+    "out_tok": 511,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 6
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001341441000000998,
+    "t_first_route": 0.06745819700000055,
+    "t_complete": 0.07887933299999972
+   },
+   "corrections": [
+    {
+     "text": "Ravi's out sick",
+     "kind": "tech_unavailable",
+     "ok": true,
+     "problems": [],
+     "worked_nodes": [
+      "assignment",
+      "compose",
+      "costing",
+      "eligibility",
+      "revise",
+      "risk",
+      "schedule",
+      "sequencing"
+     ],
+     "routes_before": 4,
+     "routes_invalidated": [
+      "T1"
+     ],
+     "routes_reused": [
+      "T2",
+      "T5",
+      "T7"
+     ],
+     "resume_from": "eligibility",
+     "arith": [
+      107,
+      0
+     ],
+     "conservation": {
+      "silent_drops": [],
+      "duplicates": false,
+      "both": [],
+      "no_reason": [],
+      "servable_but_dropped": []
+     }
+    }
+   ],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "M02",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [
+      "J01"
+     ],
+     "want": [
+      "J01"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "date"
+    ],
+    "expected": [
+     "date"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.010508,
+    "all_premium_usd": 0.010508,
+    "in_tok": 3154,
+    "out_tok": 525,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 6
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012995619999998098,
+    "t_first_route": 0.06528214300000101,
+    "t_complete": 0.07696936399999998
+   },
+   "corrections": [],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "M03",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "date",
+     "van_count"
+    ],
+    "expected": [
+     "date",
+     "van_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 99,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12850,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.010476,
+    "all_premium_usd": 0.010476,
+    "in_tok": 3190,
+    "out_tok": 512,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 6
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0011809080000020344,
+    "t_first_route": 0.06258188199999992,
+    "t_complete": 0.07307114700000028
+   },
+   "corrections": [],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T1",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "M04",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "deadline"
+    ],
+    "expected": [
+     "deadline"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 79,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 9000,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.009404,
+    "all_premium_usd": 0.009404,
+    "in_tok": 2726,
+    "out_tok": 494,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 6
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012711689999989062,
+    "t_first_route": 0.04515100599999755,
+    "t_complete": 0.055346615000001265
+   },
+   "corrections": [],
+   "assignment": {
+    "J23": "T1",
+    "J15": "T8",
+    "J16": "T8",
+    "J17": "T7",
+    "J18": "T1",
+    "J20": "T8",
+    "J19": "T1",
+    "J24": "T1",
+    "J21": "T8",
+    "J22": "T8"
+   }
+  },
+  {
+   "id": "M05",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T1"
+     ],
+     "want": [
+      "T1"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "van_count"
+    ],
+    "expected": [
+     "van_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 99,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 13290,
+   "late": 0,
+   "usage": {
+    "calls": 7,
+    "cost_usd": 0.010946000000000001,
+    "all_premium_usd": 0.010946000000000001,
+    "in_tok": 3325,
+    "out_tok": 537,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 7
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012159040000021548,
+    "t_first_route": 0.05676343100000025,
+    "t_complete": 0.0673001570000018
+   },
+   "corrections": [],
+   "assignment": {
+    "J06": "T4",
+    "J01": "T4",
+    "J08": "T8",
+    "J12": "T4",
+    "J05": "T8",
+    "J07": "T8",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T4",
+    "J11": "T4",
+    "J13": "T8",
+    "J14": "T8"
+   }
+  },
+  {
+   "id": "M06",
+   "category": "missing",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T7"
+     ],
+     "want": [
+      "T7"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "van_count"
+    ],
+    "expected": [
+     "van_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.006776,
+    "all_premium_usd": 0.006776,
+    "in_tok": 2136,
+    "out_tok": 313,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001256609999998659,
+    "t_first_route": 0.023542088999999322,
+    "t_complete": 0.03173051400000304
+   },
+   "corrections": [],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "X01",
+   "category": "contradictory",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 12,
+     "want": 12,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "job_count"
+    ],
+    "expected": [
+     "job_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 79,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 9000,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.008794,
+    "all_premium_usd": 0.008794,
+    "in_tok": 2717,
+    "out_tok": 420,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 6
+    }
+   },
+   "latency": {
+    "t_first_block": 0.00122652599999995,
+    "t_first_route": 0.044587333999999146,
+    "t_complete": 0.053597683999999646
+   },
+   "corrections": [],
+   "assignment": {
+    "J23": "T1",
+    "J17": "T7",
+    "J15": "T8",
+    "J18": "T1",
+    "J20": "T8",
+    "J19": "T1",
+    "J24": "T1",
+    "J16": "T8",
+    "J21": "T8",
+    "J22": "T8"
+   }
+  },
+  {
+   "id": "X02",
+   "category": "contradictory",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "date"
+    ],
+    "expected": [
+     "date"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.006986,
+    "all_premium_usd": 0.006986,
+    "in_tok": 2133,
+    "out_tok": 340,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001253233999999992,
+    "t_first_route": 0.03258510799999925,
+    "t_complete": 0.040458545999999984
+   },
+   "corrections": [],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "X03",
+   "category": "contradictory",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 20,
+     "want": 20,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "job_count"
+    ],
+    "expected": [
+     "job_count"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 107,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 12580,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.010364,
+    "all_premium_usd": 0.010364,
+    "in_tok": 3146,
+    "out_tok": 509,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 6
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012678709999995874,
+    "t_first_route": 0.06839408700000149,
+    "t_complete": 0.08254015400000014
+   },
+   "corrections": [],
+   "assignment": {
+    "J06": "T7",
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T2",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T1",
+    "J11": "T1",
+    "J13": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "X04",
+   "category": "contradictory",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "date"
+    ],
+    "expected": [
+     "date"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 51,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 7500,
+   "late": 1,
+   "usage": {
+    "calls": 5,
+    "cost_usd": 0.006986,
+    "all_premium_usd": 0.006986,
+    "in_tok": 2133,
+    "out_tok": 340,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 5
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001479787999997484,
+    "t_first_route": 0.027762021999997444,
+    "t_complete": 0.0366251439999985
+   },
+   "corrections": [],
+   "assignment": {
+    "J25": "T1",
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T1"
+   }
+  },
+  {
+   "id": "X05",
+   "category": "contradictory",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {
+      "J03": "emergency"
+     },
+     "want": {
+      "J03": "emergency"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "jobs"
+    ],
+    "expected": [
+     "jobs"
+    ],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 87,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 8820,
+   "late": 0,
+   "usage": {
+    "calls": 7,
+    "cost_usd": 0.009314,
+    "all_premium_usd": 0.009314,
+    "in_tok": 2837,
+    "out_tok": 455,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 7
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0014350450000009118,
+    "t_first_route": 0.047851536999999666,
+    "t_complete": 0.06000653699999958
+   },
+   "corrections": [],
+   "assignment": {
+    "J23": "T1",
+    "J17": "T7",
+    "J15": "T2",
+    "J18": "T1",
+    "J20": "T3",
+    "J19": "T1",
+    "J24": "T1",
+    "J16": "T2",
+    "J21": "T2",
+    "J22": "T3"
+   }
+  },
+  {
+   "id": "I01",
+   "category": "infeasible",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [
+      "T1"
+     ],
+     "want": [
+      "T1"
+     ],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 41,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [
+    "J25",
+    "J26"
+   ],
+   "expected_unservable": [
+    "J25",
+    "J26"
+   ],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 3270,
+   "late": 0,
+   "usage": {
+    "calls": 4,
+    "cost_usd": 0.005592,
+    "all_premium_usd": 0.005592,
+    "in_tok": 1680,
+    "out_tok": 279,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 4
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001487530000002124,
+    "t_first_route": 0.018135484000001867,
+    "t_complete": 0.02752773899999994
+   },
+   "corrections": [],
+   "assignment": {
+    "J30": "T8",
+    "J27": "T8",
+    "J28": "T2",
+    "J29": "T8"
+   }
+  },
+  {
+   "id": "I02",
+   "category": "infeasible",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-17",
+     "want": "2026-12-17",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "HIN": "09:30"
+     },
+     "want": {
+      "HIN": "09:30"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 54,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [
+    "J25"
+   ],
+   "expected_unservable": [
+    "J25"
+   ],
+   "min_unservable": 0,
+   "path": "standard",
+   "plan_cost": 4140,
+   "late": 0,
+   "usage": {
+    "calls": 4,
+    "cost_usd": 0.005916,
+    "all_premium_usd": 0.005916,
+    "in_tok": 1782,
+    "out_tok": 294,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 4
+    }
+   },
+   "latency": {
+    "t_first_block": 0.001285851999998755,
+    "t_first_route": 0.027172704999998132,
+    "t_complete": 0.03687488300000297
+   },
+   "corrections": [],
+   "assignment": {
+    "J26": "T1",
+    "J30": "T1",
+    "J27": "T1",
+    "J28": "T2",
+    "J29": "T8"
+   }
+  },
+  {
+   "id": "I03",
+   "category": "infeasible",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": 14,
+     "want": 14,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 53,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [
+    "J01",
+    "J06",
+    "J10",
+    "J11",
+    "J12",
+    "J13"
+   ],
+   "expected_unservable": [],
+   "min_unservable": 3,
+   "path": "single",
+   "plan_cost": 7835,
+   "late": 0,
+   "usage": {
+    "calls": 4,
+    "cost_usd": 0.009044,
+    "all_premium_usd": 0.009044,
+    "in_tok": 2570,
+    "out_tok": 488,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 4
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0012554490000020735,
+    "t_first_route": 0.03694031200000225,
+    "t_complete": 0.04508839700000067
+   },
+   "corrections": [],
+   "assignment": {
+    "J08": "T2",
+    "J05": "T2",
+    "J07": "T2",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J14": "T2"
+   }
+  },
+  {
+   "id": "I04",
+   "category": "infeasible",
+   "status": "intake",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-16",
+     "want": "2026-12-16",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 3,
+     "want": 3,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": false,
+     "got": [],
+     "want": [
+      "T1",
+      "T4",
+      "T7"
+     ],
+     "invented": false,
+     "missed": true
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [
+     "technicians"
+    ],
+    "expected": [],
+    "rounds": 1
+   },
+   "arith": {
+    "checks": 0,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [
+     "J15",
+     "J16",
+     "J17",
+     "J18",
+     "J19",
+     "J20",
+     "J21",
+     "J22",
+     "J23",
+     "J24"
+    ],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [],
+   "expected_unservable": [
+    "J19"
+   ],
+   "min_unservable": 0,
+   "path": null,
+   "plan_cost": null,
+   "late": null,
+   "usage": {
+    "calls": 1,
+    "cost_usd": 0.000894,
+    "all_premium_usd": 0.000894,
+    "in_tok": 263,
+    "out_tok": 46,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 1
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0024097039999979586,
+    "t_first_route": null,
+    "t_complete": 0.01068325399999992
+   },
+   "corrections": [],
+   "assignment": {}
+  },
+  {
+   "id": "I05",
+   "category": "infeasible",
+   "status": "complete",
+   "fields": {
+    "date": {
+     "ok": true,
+     "got": "2026-12-15",
+     "want": "2026-12-15",
+     "invented": false,
+     "missed": false
+    },
+    "van_count": {
+     "ok": true,
+     "got": 4,
+     "want": 4,
+     "invented": false,
+     "missed": false
+    },
+    "stated_job_count": {
+     "ok": true,
+     "got": null,
+     "want": null,
+     "invented": false,
+     "missed": false
+    },
+    "unavailable": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "priority_overrides": {
+     "ok": true,
+     "got": {},
+     "want": {},
+     "invented": false,
+     "missed": false
+    },
+    "zone_deadlines": {
+     "ok": true,
+     "got": {
+      "HIN": "09:00"
+     },
+     "want": {
+      "HIN": "09:00"
+     },
+     "invented": false,
+     "missed": false
+    },
+    "senior_jobs": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    },
+    "cancelled": {
+     "ok": true,
+     "got": [],
+     "want": [],
+     "invented": false,
+     "missed": false
+    }
+   },
+   "clarify": {
+    "asked": [],
+    "expected": [],
+    "rounds": 0
+   },
+   "arith": {
+    "checks": 102,
+    "mismatches": 0,
+    "details": []
+   },
+   "conservation": {
+    "silent_drops": [],
+    "duplicates": false,
+    "both": [],
+    "no_reason": [],
+    "servable_but_dropped": []
+   },
+   "unassigned": [
+    "J06"
+   ],
+   "expected_unservable": [
+    "J06"
+   ],
+   "min_unservable": 0,
+   "path": "complex",
+   "plan_cost": 11250,
+   "late": 0,
+   "usage": {
+    "calls": 6,
+    "cost_usd": 0.01015,
+    "all_premium_usd": 0.01015,
+    "in_tok": 3007,
+    "out_tok": 517,
+    "fallbacks": [],
+    "by_tier": {
+     "premium": 6
+    }
+   },
+   "latency": {
+    "t_first_block": 0.0014400350000016715,
+    "t_first_route": 0.054977845999999886,
+    "t_complete": 0.06712943400000171
+   },
+   "corrections": [],
+   "assignment": {
+    "J01": "T1",
+    "J08": "T5",
+    "J12": "T1",
+    "J05": "T8",
+    "J07": "T1",
+    "J02": "T2",
+    "J03": "T2",
+    "J04": "T2",
+    "J09": "T2",
+    "J10": "T8",
+    "J11": "T1",
+    "J13": "T8",
+    "J14": "T8"
+   }
+  }
+ ],
+ "mid": [
+  {
+   "id": "C01",
+   "text": "Ravi's out sick",
+   "kind": "tech_unavailable",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T2",
+    "salvaged:T5",
+    "salvaged:T7"
+   ],
+   "resume_from": "eligibility",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C02",
+   "text": "Job 8 just became an emergency",
+   "kind": "job_priority",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T2",
+    "salvaged:T5",
+    "salvaged:T7"
+   ],
+   "resume_from": "sequencing",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C03",
+   "text": "Meena's out sick",
+   "kind": "tech_unavailable",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T7",
+    "salvaged:T8"
+   ],
+   "resume_from": "eligibility",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C04",
+   "text": "Job 30 just became an emergency",
+   "kind": "job_priority",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T2"
+   ],
+   "resume_from": "sequencing",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C05",
+   "text": "Kiran's out sick",
+   "kind": "tech_unavailable",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T2",
+    "salvaged:T5",
+    "salvaged:T7"
+   ],
+   "resume_from": "eligibility",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C06",
+   "text": "Down to four vans",
+   "kind": "fleet",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T3",
+    "salvaged:T6",
+    "salvaged:T7",
+    "salvaged:T8"
+   ],
+   "resume_from": "router",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C07",
+   "text": "Kothrud has to be finished by 3pm",
+   "kind": "zone_deadline",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T2",
+    "salvaged:T7"
+   ],
+   "resume_from": "sequencing",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C08",
+   "text": "Dev's out sick",
+   "kind": "tech_unavailable",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T2",
+    "salvaged:T3",
+    "salvaged:T7"
+   ],
+   "resume_from": "eligibility",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C09",
+   "text": "Job 12 just became an emergency",
+   "kind": "job_priority",
+   "ok": true,
+   "problems": [],
+   "salvaged": [],
+   "resume_from": "router",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C10",
+   "text": "Job 20 is cancelled",
+   "kind": "job_cancel",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T7",
+    "salvaged:T8"
+   ],
+   "resume_from": "router",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C11",
+   "text": "Ravi's out sick",
+   "kind": "tech_unavailable",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T2"
+   ],
+   "resume_from": "eligibility",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C12",
+   "text": "Ravi's out sick",
+   "kind": "tech_unavailable",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T5",
+    "salvaged:T7",
+    "salvaged:T8"
+   ],
+   "resume_from": "eligibility",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C13",
+   "text": "Only two vans today",
+   "kind": "fleet",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T2",
+    "salvaged:T5",
+    "salvaged:T7"
+   ],
+   "resume_from": "router",
+   "plan_was_complete": false
+  },
+  {
+   "id": "C14",
+   "text": "Job 28 just became an emergency",
+   "kind": "job_priority",
+   "ok": true,
+   "problems": [],
+   "salvaged": [
+    "salvaged:T1",
+    "salvaged:T2"
+   ],
+   "resume_from": "sequencing",
+   "plan_was_complete": false
+  }
+ ]
+}
