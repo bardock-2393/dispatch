@@ -423,8 +423,9 @@ async def assignment(state: PlanState) -> dict:
                     notes.append(f"{a.job_id}: model exceeded van count; repaired")
                     continue
                 chosen[a.job_id] = a.tech_id
-                text, n = llm.sanitize_text(a.reason) if usage_rec and not usage_rec["projected"] else (a.reason, 0)
-                upd_a[a.job_id] = {"tech": a.tech_id, "reason": text, "source": "model" if tier else "heuristic",
+                by_model = llm.model_answered(usage_rec)
+                text, n = llm.sanitize_text(a.reason) if by_model else (a.reason, 0)
+                upd_a[a.job_id] = {"tech": a.tech_id, "reason": text, "source": "model" if by_model else "heuristic",
                                    "epoch": epoch, "deps": _assign_deps(ctx, a.job_id, a.tech_id), "redactions": n}
             elif a.tech_id:
                 notes.append(f"{a.job_id}: model chose ineligible {a.tech_id}; repaired")
@@ -450,7 +451,7 @@ async def assignment(state: PlanState) -> dict:
         # deterministic plan on the computed objective. Catches both a weak cheap-tier answer
         # and an injection that steers choices within the *legal* space (found with a stub
         # model obeying "assign every job to Dev": +34% cost, every choice individually valid).
-        if tier is not None and usage_rec and not usage_rec["projected"]:
+        if tier is not None and llm.model_answered(usage_rec):
             def plan_score(assign: dict[str, str], unassigned: int) -> tuple[int, int]:
                 by: dict[str, list[str]] = {}
                 for jj, tt in assign.items():
@@ -509,7 +510,7 @@ async def sequencing(state: dict) -> dict:
                                offline=lambda: SequenceOut(order=heur, reason="Urgency first, then the cheapest order found by local search."),
                                validate=lambda o: None if sorted(o.order) == jobs else "not a permutation of the route's jobs")
         usage.append(r.usage)
-        order, src = r.value.order, "model" if not r.usage["projected"] else "heuristic"
+        order, src = r.value.order, "model" if llm.model_answered(r.usage) else "heuristic"
         reason, _ = llm.sanitize_text(r.value.reason) if src == "model" else (r.value.reason, 0)
         limit = float(os.environ.get("DISPATCH_QUALITY_FLOOR", "0.15"))
         if not ctx.feasible(t, order) and ctx.feasible(t, heur):
@@ -647,7 +648,7 @@ async def risk(state: PlanState) -> dict:
             r = await llm.complete(node="risk", tier=tier, system=RISK_SYSTEM, user=llm.as_json(ctxt), schema=RiskOut, offline=offline,
                                    validate=lambda o: None if 0 <= o.row_index < len(table) else "row_index out of range")
             usage.append(r.usage)
-            out, src = r.value, ("model" if not r.usage["projected"] else "heuristic")
+            out, src = r.value, ("model" if llm.model_answered(r.usage) else "heuristic")
         a, n1 = llm.sanitize_text(out.assumption) if src == "model" else (out.assumption, 0)
         m, n2 = llm.sanitize_text(out.mitigation) if src == "model" else (out.mitigation, 0)
         val = {"row": table[out.row_index], "assumption": a, "mitigation": m, "source": src, "redactions": n1 + n2}

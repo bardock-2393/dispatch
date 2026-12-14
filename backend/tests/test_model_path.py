@@ -124,7 +124,7 @@ async def test_gemini_provider_runs_same_guards(monkeypatch):
     s = (await g.aget_state(r.cfg)).values
     from tests.test_graph import invariants
     invariants(s)
-    assert {u["model"] for u in s["usage"]} <= {"gemini-2.5-pro", "gemini-2.5-flash"}
+    assert {u["model"] for u in s["usage"]} <= {"gemini-3.8-flash", "gemini-3.5-flash-lite"}
     assert all(u["provider"] == "gemini" and not u["projected"] for u in s["usage"])
     assert any("model assignment rejected" in (lg["note"] or "") for lg in s["node_log"] if lg["node"] == "assignment")
     assert all("$ref" not in json.dumps(sc) for sc in stub.schemas_seen)   # refs inlined for Gemini
@@ -133,3 +133,29 @@ async def test_gemini_provider_runs_same_guards(monkeypatch):
 def test_gemini_schema_inlining():
     sc = llm._inline_refs(schemas.IntakeOut.model_json_schema())
     assert "$defs" not in json.dumps(sc) and "$ref" not in json.dumps(sc)
+
+
+async def test_transient_error_is_retried(monkeypatch):
+    calls = {"n": 0}
+
+    class Busy(Exception):
+        code = 503
+
+    async def flaky(*a):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise Busy("high demand")
+        return "ok", 1, 1
+
+    monkeypatch.setattr(llm.asyncio, "sleep", lambda s: asyncio_sleep0())
+    assert await llm._with_retry(flaky, "cheap", "s", "u", None) == ("ok", 1, 1) and calls["n"] == 3
+
+
+async def asyncio_sleep0():
+    return None
+
+
+async def test_fallback_is_not_labelled_model(monkeypatch):
+    s = await _plan(monkeypatch, StubClient(fail_nodes={"AssignmentOut", "RiskOut"}))
+    assert all(a["source"] != "model" for a in s["assignments"].values())
+    assert s["risk"]["source"] == "heuristic" and "…" not in s["risk"]["assumption"]

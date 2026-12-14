@@ -48,7 +48,7 @@ With OpenAI (set the model strings once VenXR confirms the premium one):
 cd backend && DISPATCH_LLM_PROVIDER=openai OPENAI_API_KEY=sk-... DISPATCH_PREMIUM_MODEL=... DISPATCH_CHEAP_MODEL=... ../.venv/bin/uvicorn dispatch_site.asgi:application --port 8000
 ```
 
-With Gemini (native `google-genai` SDK, JSON-schema structured output; defaults gemini-2.5-pro / gemini-2.5-flash):
+With Gemini (native `google-genai` SDK, JSON-schema structured output; defaults gemini-3.8-flash / gemini-3.5-flash-lite, the models the API recommends to new keys; gemini-2.5-* returns 404 for new users):
 
 ```bash
 cd backend && DISPATCH_LLM_PROVIDER=gemini GEMINI_API_KEY=... ../.venv/bin/uvicorn dispatch_site.asgi:application --port 8000

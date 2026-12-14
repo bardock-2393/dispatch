@@ -33,7 +33,7 @@ PROVIDER = lambda: os.environ.get("DISPATCH_LLM_PROVIDER", "offline")  # offline
 # [MODEL_STRING_TO_BE_CONFIRMED_BY_VENXR]; every default is overridable by env.
 _MODEL_DEFAULTS = {
     "openai": {"premium": ("DISPATCH_PREMIUM_MODEL", "gpt-4.1"), "cheap": ("DISPATCH_CHEAP_MODEL", "gpt-4.1-mini")},
-    "gemini": {"premium": ("DISPATCH_GEMINI_PREMIUM_MODEL", "gemini-2.5-pro"), "cheap": ("DISPATCH_GEMINI_CHEAP_MODEL", "gemini-2.5-flash")},
+    "gemini": {"premium": ("DISPATCH_GEMINI_PREMIUM_MODEL", "gemini-3.8-flash"), "cheap": ("DISPATCH_GEMINI_CHEAP_MODEL", "gemini-3.5-flash-lite")},
 }
 # USD per 1M tokens (input, output). ASSUMED list prices for the default models; override by env.
 _PRICE_DEFAULTS = {
@@ -170,6 +170,32 @@ async def _call_gemini(tier, system, user, schema):
     return value, (um.prompt_token_count or 0) if um else 0, (um.candidates_token_count or 0) if um else 0
 
 
+TRANSIENT = {429, 500, 502, 503, 504}
+
+
+def _status(e: Exception):
+    return getattr(e, "code", None) or getattr(e, "status_code", None)
+
+
+async def _with_retry(call, *args, attempts: int = 3):
+    """Retry transient provider errors (found live: Gemini returned 503 'high demand' on 3 of 6
+    calls). Backoff 1s, 2s. Anything else, or the last failure, goes to the caller's fallback."""
+    for i in range(attempts):
+        try:
+            return await call(*args)
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            if _status(e) not in TRANSIENT or i == attempts - 1:
+                raise
+            await asyncio.sleep(2 ** i)
+
+
+def model_answered(usage: dict | None) -> bool:
+    """True only if a real model produced the value (not offline, not a fallback)."""
+    return bool(usage) and not usage["projected"] and not usage["fallback"]
+
+
 async def complete(
     *,
     node: str,
@@ -188,7 +214,7 @@ async def complete(
     if provider in ("openai", "gemini"):
         try:
             call = _call_openai if provider == "openai" else _call_gemini
-            value, tin, tout = await call(tier, system, user, schema)
+            value, tin, tout = await _with_retry(call, tier, system, user, schema)
             err = validate(value) if validate else None
             if err:
                 fallback = f"model output rejected: {err}"
