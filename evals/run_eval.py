@@ -455,11 +455,13 @@ def summarise(routed, premium, mid, inj, stab, par):
     S["infeasibility"] = {
         "cases": len(inf),
         "reported_all_expected": sum(1 for r in inf if set(r["expected_unservable"]) <= set(r["unassigned"]) and len(r["unassigned"]) >= r["min_unservable"]),
-        "silent_drops_all_cases": sum(len((r["conservation"] or {}).get("silent_drops", [])) for r in routed),
+        "stopped_to_ask": [r["id"] for r in inf if r["status"] != "complete"],
+        "silent_drops_all_cases": sum(len((r["conservation"] or {}).get("silent_drops", [])) for r in routed if r["status"] == "complete"),
         "servable_but_reported_unservable": [(r["id"], r["conservation"]["servable_but_dropped"]) for r in routed if r["conservation"] and r["conservation"]["servable_but_dropped"]],
         "unexpected_unassigned_in_feasible_cases": [(r["id"], r["unassigned"]) for r in routed if r["category"] != "infeasible" and r["unassigned"]],
         "detail": [(r["id"], r["expected_unservable"], r["unassigned"]) for r in inf],
     }
+    S["unexpected_questions"] = [(r["id"], r["clarify"]["asked"], r["status"]) for r in routed if not r["clarify"]["expected"] and r["clarify"]["asked"]]
     # barge-in
     by_kind = defaultdict(lambda: {"n": 0, "ok": 0, "problems": []})
     for r in routed:
@@ -522,12 +524,14 @@ def markdown(S, provider):
     L.append("\nFailures: " + ("; ".join(f"{i} {f}: got {g!r} want {w!r}" for i, f, g, w in S["extraction_failures"]) or "none"))
     c = S["clarify"]
     L.append(f"\n## Clarify\n\nAsked the right question in {c['asked_when_needed']}/{c['cases_needing_question']} cases that needed one; asked unnecessarily in {c['asked_when_not_needed']}; completed after the scripted answers in {c['completed_after_answers']}/{c['cases_needing_question']}.")
+    if S["unexpected_questions"]:
+        L.append("Unexpected questions (case, fields, final status): " + "; ".join(f"{i} {a} {st}" for i, a, st in S["unexpected_questions"]))
     if c["detail"]:
         L.append("Mismatches: " + "; ".join(f"{i} expected {e} asked {a} ended {s}" for i, e, a, s in c["detail"]))
     a = S["arithmetic"]
     L.append(f"\n## Arithmetic exactness\n\n{a['checks'] - a['mismatches']}/{a['checks']} on-screen numbers match an independent re-implementation ({a['mismatches']} mismatches).")
     i = S["infeasibility"]
-    L.append(f"\n## Infeasibility honesty\n\nInfeasible cases where every truly unservable job was reported: {i['reported_all_expected']}/{i['cases']}. Silent drops across all plans: {i['silent_drops_all_cases']}. "
+    L.append(f"\n## Infeasibility honesty\n\nInfeasible cases where every truly unservable job was reported: {i['reported_all_expected']}/{i['cases']}. Stopped to ask instead of planning: {i['stopped_to_ask'] or 'none'}. Silent drops across all completed plans: {i['silent_drops_all_cases']}. "
              f"Jobs reported unservable that could actually be inserted: {i['servable_but_reported_unservable'] or 'none'}. Feasible cases with unassigned jobs: {i['unexpected_unassigned_in_feasible_cases'] or 'none'}.")
     L.append("\n## Barge-in (post-completion, per correction type)\n\n| kind | correct | problems |\n|---|---|---|")
     for k, v in S["barge_in_post_completion"].items():

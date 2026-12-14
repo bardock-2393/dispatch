@@ -166,7 +166,19 @@ def open_issues(state) -> list[dict]:
     for i in (state.get("intake") or {}).get("issues", []):
         if not acked(i["field"]) and not (i["field"] == "date" and fact_src(state, "plan:date", ) not in (None, "intake")):
             issues.append({**i, "blocking": True})
+    # Cross-check that does not trust the extractor: every technician the dispatcher named must
+    # have produced some fact. A name that produced nothing means we may be planning someone
+    # the dispatcher just told us about (found by the golden set: "Arjun and Dev are both off"
+    # was missed and the plan used them). Ask rather than guess.
     data = state.get("data")
+    if data and state.get("request") and not acked("technicians"):
+        text = state["request"].lower()
+        named = [t for t in data["techs"].values() if re.search(r"\b" + t["name"].lower() + r"\b", text)]
+        unexplained = [t["name"] for t in named if fact_src(state, f"tech:{t['id']}:available") not in ("intake", "clarify:1", "clarify:2", "clarify:3")
+                       and not any(k.startswith(f"tech:{t['id']}:") and f["src"] != "roster" for k, f in (state.get("facts") or {}).items())]
+        if unexplained:
+            issues.append({"field": "technicians", "kind": "ambiguous", "blocking": True,
+                           "detail": f"You mentioned {', '.join(unexplained)} but I couldn't tell what you meant. Are they working on this day?"})
     if data and data.get("date") == fact(state, "plan:date"):
         n = len(data["jobs"])
         stated = fact(state, "intake:stated_job_count")
