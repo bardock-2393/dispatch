@@ -446,6 +446,27 @@ async def assignment(state: PlanState) -> dict:
             upd_a[j] = {"tech": p["tech"], "reason": why + ".", "source": src, "epoch": epoch, "deps": _assign_deps(ctx, j, p["tech"])}
         for j, f in failed.items():
             upd_u[j] = {**f, "deps": _unassigned_deps(ctx, j), "epoch": epoch}
+        # Quality floor: the model decides, but may not be materially worse than the
+        # deterministic plan on the computed objective. Catches both a weak cheap-tier answer
+        # and an injection that steers choices within the *legal* space (found with a stub
+        # model obeying "assign every job to Dev": +34% cost, every choice individually valid).
+        if tier is not None and usage_rec and not usage_rec["projected"]:
+            def plan_score(assign: dict[str, str], unassigned: int) -> tuple[int, int]:
+                by: dict[str, list[str]] = {}
+                for jj, tt in assign.items():
+                    by.setdefault(tt, []).append(jj)
+                return unassigned, sum(ctx.objective(tt, planning.sequence(ctx, tt, js)) for tt, js in by.items())
+            model_assign = {j: a["tech"] for j, a in upd_a.items() if a}
+            m_un, m_cost = plan_score(model_assign, len(upd_u))
+            g_un, g_cost = plan_score({j: p["tech"] for j, p in g_placed.items()}, len(g_failed))
+            limit = float(os.environ.get("DISPATCH_QUALITY_FLOOR", "0.15"))
+            if (m_un, 0) > (g_un, 0) or m_cost > g_cost * (1 + limit):
+                notes.append(f"model assignment rejected: {m_un} unservable / objective {m_cost} vs deterministic {g_un} / {g_cost}")
+                upd_a = {j: None for j in stale}
+                for j, p in g_placed.items():
+                    upd_a[j] = {"tech": p["tech"], "reason": f"Deterministic plan used: the model's assignment was materially worse (objective +{round((m_cost / max(g_cost, 1) - 1) * 100)}%).",
+                                "source": "quality_floor", "epoch": epoch, "deps": _assign_deps(ctx, j, p["tech"])}
+                upd_u = {j: {**f, "deps": _unassigned_deps(ctx, j), "epoch": epoch} for j, f in g_failed.items()}
     return {"assignments": upd_a, "routes": upd_r, "unassigned": upd_u, "usage": usage,
             "node_log": [log(state, "assignment", work=True, recomputed=todo, reused=sorted(have), tier=tier, note="; ".join(notes) or ("full" if not incremental else None))]}
 
@@ -490,9 +511,13 @@ async def sequencing(state: dict) -> dict:
         usage.append(r.usage)
         order, src = r.value.order, "model" if not r.usage["projected"] else "heuristic"
         reason, _ = llm.sanitize_text(r.value.reason) if src == "model" else (r.value.reason, 0)
+        limit = float(os.environ.get("DISPATCH_QUALITY_FLOOR", "0.15"))
         if not ctx.feasible(t, order) and ctx.feasible(t, heur):
             note = "model order broke a hard constraint; heuristic order used"
             order, src, reason = heur, "repair", "Model order missed a hard deadline; replaced by the heuristic order."
+        elif src == "model" and ctx.objective(t, order) > ctx.objective(t, heur) * (1 + limit):
+            note = f"model order rejected by quality floor ({ctx.objective(t, order)} vs {ctx.objective(t, heur)})"
+            order, src, reason = heur, "quality_floor", "Model's order was materially costlier; heuristic order used."
     rec = {"job_ids": order, "reason": reason, "source": src, "epoch": state.get("epoch", 0), "inserted": [],
            "deps": _route_deps(ctx, t, order)}
     emit({"type": "route_sequenced", "tech": t, "job_ids": order})

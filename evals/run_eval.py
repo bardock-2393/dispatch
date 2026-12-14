@@ -31,7 +31,7 @@ from agent.mcp_client import reset_bridge  # noqa: E402
 from agent.runner import PlanRunner, _interrupt_of  # noqa: E402
 
 GOLDEN = json.loads((ROOT / "evals" / "golden.json").read_text())["cases"]
-OUT = ROOT / "evals" / "out"
+OUT = ROOT / "evals" / "results" / os.environ.get("DISPATCH_LLM_PROVIDER", "offline")
 
 
 # ------------------------------------------------------------------ running a case
@@ -561,7 +561,7 @@ def markdown(S, provider):
 
 
 async def main():
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     os.environ.setdefault("DISPATCH_OFFLINE_LATENCY_MS", "0")
     provider = llm.PROVIDER()
     t = time.time()
