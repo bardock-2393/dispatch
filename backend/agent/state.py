@@ -39,6 +39,8 @@ class PlanState(TypedDict, total=False):
     request: str                     # the dispatcher's original text
     today: str                       # YYYY-MM-DD, to resolve "tomorrow"
     pending_corrections: list[dict]  # input channel for barge-in: [{id, text, received_at}]
+    salvage: list[dict]              # writes of sequencing branches that finished inside the
+                                     # superstep a barge-in cancelled (see runner.correct)
 
     # ---- intake
     intake: dict | None              # raw structured extraction (what the text said)

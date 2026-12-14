@@ -684,6 +684,14 @@ async def revise(state: PlanState):
     applied = set(state.get("applied_correction_ids") or [])
     pending = [c for c in state.get("pending_corrections") or [] if c["id"] not in applied]
     epoch = state.get("epoch", 0) + 1
+    # Routes that finished sequencing inside the cancelled superstep: adopt them first, then let
+    # the same dependency check decide whether this correction invalidates them.
+    salvaged = {}
+    for w in state.get("salvage") or []:
+        salvaged.update({t: r for t, r in (w.get("routes") or {}).items() if r})
+    salvaged = {t: r for t, r in salvaged.items() if t not in (state.get("routes") or {})}
+    if salvaged:
+        state = {**state, "routes": _merge(state.get("routes"), salvaged)}
     names = NAMES_CACHE or [t["name"] for t in await call_tool("get_technicians", date=state["today"])]
     facts_before = state.get("facts") or {}
     working = dict(facts_before)
@@ -726,7 +734,9 @@ async def revise(state: PlanState):
     in_flight = last is not None and state.get("composed_epoch", -1) < last["epoch"]
     baseline = last["baseline"] if in_flight else _snapshot(state)
 
-    upd: dict = {"pending_corrections": [], "applied_correction_ids": [c["id"] for c in pending],
+    if salvaged:
+        notes.append(f"Kept {len(salvaged)} route(s) that finished sequencing just before the interruption.")
+    upd: dict = {"pending_corrections": [], "salvage": [], "applied_correction_ids": [c["id"] for c in pending],
                  "corrections": [{"id": c["id"], "text": c["text"], "received_at": c.get("received_at")} for c in pending],
                  "epoch": epoch, "facts": fact_patch, "usage": usage, "status": "revising"}
 
@@ -761,6 +771,8 @@ async def revise(state: PlanState):
         if last and changed and any(k in last["changed_facts"] for k in changed) and undo is None:
             notes.append("Contradicts an earlier correction, but other things changed since, so it is applied forward rather than as an undo.")
 
+    if salvaged:
+        upd["routes"] = {**salvaged, **(upd.get("routes") or {})}
     after = dict(state)
     for k, v in upd.items():
         if k in ("eligibility", "assignments", "routes", "schedules", "unassigned", "facts"):
@@ -780,7 +792,8 @@ async def revise(state: PlanState):
         "preserved_routes_at_invalidation": preserved,
         "resume_from": nxt, "notes": notes, "baseline": baseline, "plan_was_complete": baseline.get("complete", False),
     }]
-    upd["node_log"] = [log({"epoch": epoch}, "revise", work=True, recomputed=sorted(changed), tier=tier_for(state, "revise"), note=f"resume -> {nxt}")]
+    upd["node_log"] = [log({"epoch": epoch}, "revise", work=True, recomputed=sorted(changed), reused=[f"salvaged:{t}" for t in sorted(salvaged)],
+                           tier=tier_for(state, "revise"), note=f"resume -> {nxt}")]
     if nxt == "sequencing":
         sends = sequencing_sends(after)
         return Command(update=upd, goto=sends if isinstance(sends, list) else sends)

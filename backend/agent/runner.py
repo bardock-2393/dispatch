@@ -34,6 +34,7 @@ class PlanRunner:
         self.provisional: dict[str, list[str]] = {}
         self.running_node: str | None = None
         self.submitted: list[dict] = []
+        self.salvage: list[dict] = []
         self.timeline: list[dict] = []      # (t, event) for latency metrics
         self.t0 = time.perf_counter()
         self.error: str | None = None
@@ -49,11 +50,18 @@ class PlanRunner:
             c = {"id": uuid.uuid4().hex[:8], "text": text, "received_at": time.time()}
             self.submitted.append(c)
             await self._stop()
-            state = (await self.graph.aget_state(self.cfg)).values
-            applied = set(state.get("applied_correction_ids") or [])
+            snap = await self.graph.aget_state(self.cfg)
+            applied = set((snap.values or {}).get("applied_correction_ids") or [])
             pending = [x for x in self.submitted if x["id"] not in applied]
+            # Finished parallel branches of the cancelled superstep are kept as pending writes
+            # in the checkpoint; hand them to Revise instead of throwing the work away.
+            # Salvage must survive a second barge-in that lands before Revise committed the
+            # first one (found in the UI test: the second correction dropped it).
+            if not [x for x in pending if x["id"] != c["id"]]:
+                self.salvage = []  # everything earlier was applied, so its salvage was consumed
+            self.salvage += [tk.result for tk in snap.tasks or () if tk.name == "sequencing" and tk.result]
             self.provisional.clear()
-            await self._launch({"pending_corrections": pending})
+            await self._launch({"pending_corrections": pending, "salvage": list(self.salvage)})
             return c
 
     async def answer(self, text: str) -> None:

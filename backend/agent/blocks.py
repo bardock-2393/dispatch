@@ -37,7 +37,7 @@ def _change(t, cur_ids, cur_arr, baseline):
     moved_in = [j for j in cur_ids if j not in b_route]
     moved_out = [j for j in b_route if j not in cur_ids]
     if cur_ids == b_route:
-        if b_sched and cur_arr is not None and b_sched["arrivals"] != cur_arr:
+        if b_sched and cur_arr is not None and b_sched["job_ids"] == cur_ids and b_sched["arrivals"] != cur_arr:
             return {"status": "times_shifted", "detail": "Same jobs and order; times moved"}
         return {"status": "unchanged", "detail": "Survived the correction untouched"}
     if not moved_in and not moved_out:
@@ -86,10 +86,11 @@ def build_blocks(state: dict, provisional: dict | None = None, running_node: str
                 cur = (routes.get(t) or {}).get("job_ids")
                 old = (b["routes"].get(t) or {}).get("job_ids")
                 cur_arr = [s["arrival"] for s in sch[t]["stops"]] if t in sch else None
-                old_arr = (b["schedules"].get(t) or {}).get("arrivals")
+                old_s = b["schedules"].get(t) or {}
+                old_arr = old_s.get("arrivals") if old_s.get("job_ids") == old else None  # baseline may be untimed (mid-stream)
                 if cur is None and old is not None:
                     removed.append(t)
-                elif cur == old and (cur_arr == old_arr or cur_arr is None):
+                elif cur == old and (cur_arr == old_arr or cur_arr is None or old_arr is None):
                     survived.append(t)
                 else:
                     changed.append(t)
